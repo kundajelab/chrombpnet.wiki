@@ -12,4 +12,13 @@ GC-matched negatives
 
 (1) Provide instructions on how to build exclusion bed for chrombpnet
 
+Modisco -
+
+(1) Finish documentation with the help of Soumya. What is missing (1) db for tomtom matches - how to get this (2) remove redundancy 
+
+Marginal Footprinting -
+
+(1) Use average counts instead of average probability
+
+
 
