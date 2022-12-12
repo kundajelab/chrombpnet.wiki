@@ -1,5 +1,5 @@
 
-### Step 1
+## Step 1
 
 We will start by creating a directory (`data/downloads`) to store downloaded data. 
 
@@ -8,7 +8,7 @@ mkdir data
 mkdir data/downloads
 ```
 
-### Step 2
+## Step 2
 
 Download hg38 human reference genome data - fasta file, chromosome sizes file and blacklisted bed regions.
 
@@ -25,7 +25,7 @@ wget https://www.encodeproject.org/files/ENCFF356LFX/@@download/ENCFF356LFX.bed.
 
 ```
 
-### Step 3
+## Step 3
 
 We then download and merge  [ENCSR868FGK](https://www.encodeproject.org/experiments/ENCSR868FGK) ATAC-seq reads in bam format using the commands below. 
 
