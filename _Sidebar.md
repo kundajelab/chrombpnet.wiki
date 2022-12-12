@@ -5,6 +5,7 @@
   * [Preprocessing](https://github.com/kundajelab/chrombpnet/wiki/Preprocessing)
   * [Training bias-factorized ChromBPNet model](https://github.com/kundajelab/chrombpnet/wiki/ChromBPNet-training)
   * [Training BPNet bias model](https://github.com/kundajelab/chrombpnet/wiki/Bias-model-training)
+  * [Output format](https://github.com/kundajelab/chrombpnet/wiki/Output-format)
 * [Tools Overview](https://github.com/kundajelab/chrombpnet/wiki/Tools-overview)
   * [Prediction bigwigs](https://github.com/kundajelab/chrombpnet/wiki/Generate-prediction-bigwigs)
   * [Contribution score bigwigs](https://github.com/kundajelab/chrombpnet/wiki/Contribution-score-bigwigs)
