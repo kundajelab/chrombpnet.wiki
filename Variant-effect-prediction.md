@@ -26,8 +26,7 @@ chrombpnet_score_snps -i subsample_test.csv -g genome.fa -m /path/to/model.hdf5 
 
 - snp_data_tsv: A TSV file with the following 5 columns -  chr, position (0-based) to insert the allele, reference allele, alternate alllele, meta-data. You can leave the meta-data empty too. 
     - Meta-data column can be used to provide the following information such as p-value significance of the SNP, observed effect scores etc. This information will be added as column information to the output `variant_scores.tsv` (see below) which you can use for downtream analysis. Provide any SNP related information to this column as **comma-seperated values**.
- 
-Example `snp_data_tsv` with 7 snp insertions looks as follows. The meta-data provides observed effect scores comma separated with ground truth labels.
+    - Example `snp_data_tsv` with 7 snp insertions looks as follows. The meta-data provides observed effect scores comma separated with ground truth labels.
 
 ```
 chr17   18967175        A       G       1.9114519946647748,1
@@ -38,7 +37,7 @@ chr1    191859377       A       G       0.021914150011206716,0
 chr1    157776262       T       G       0.007600049165843743,0
 chr1    179303792       G       A       0.0013620075140122916,0
 ```
-   - The reference genome loader used is `pyfaidx` which is 0-based and hence the allele position provided in `snp_data_tsv` is expected to be 0-based too. Always check if you are inserting the allele correctly by using the code in the `debug_mode_on`.
+    - The reference genome loader used is `pyfaidx` which is 0-based and hence the allele position provided in `snp_data_tsv` is expected to be 0-based too. Always check if you are inserting the allele correctly by using the code in the `debug_mode_on`.
     - Make sure there are no duplicate rows in this file.
 
 - genome_fasta: Reference geneome fasta. 
