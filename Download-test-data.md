@@ -1,13 +1,45 @@
 
-We will start by creating a directory (`data/downloads`) to download the bams and peaks files for ENCSR868FGK ENCODE dataset using the commands in the bash script below. 
+### Step 1
+
+We will start by creating a directory (`data/downloads`) to store downloaded data. 
 
 ```
 mkdir data
 mkdir data/downloads
-step1_download_bams_and_peaks.sh data/downloads
 ```
 
-Following are some things to keep in mind when using custom datasets/downloads -
-- For bulk ATAC-seq/DNASE-seq datasets we use the latest <a href="https://github.com/ENCODE-DCC/atac-seq-pipeline">ENCODE ATAC-seq protocol</a>  for peak-calling. 
-- If you are downloading the data from the ENCODE portal you can download the peaks flagged default for ATAC-seq datasets. For DNASE-seq datasets you might have to use MACS2 and follow the ENCODE ATAC-seq protocol for peak-calling.  (TODO - provide scripts to call peaks on filtered bams).
-- For paired end data we download the filtered bams and for single-end data we download the unfiltered bams from the pipeline/ENCODE portal. Please refer to the documentation below to understand the reason for this difference `chrombpnet/helpers/preprocessing/`
+### Step 2
+
+Download hg38 human reference genome data - fasta file, chromosome sizes file and blacklisted bed regions.
+
+```
+# download reference data
+wget https://www.encodeproject.org/files/GRCh38_no_alt_analysis_set_GCA_000001405.15/@@download/GRCh38_no_alt_analysis_set_GCA_000001405.15.fasta.gz -O data/downloads/hg38.fa.gz
+yes n | gunzip data/downloads/hg38.fa.gz
+
+# download reference chromosome sizes
+wget https://www.encodeproject.org/files/GRCh38_EBV.chrom.sizes/@@download/GRCh38_EBV.chrom.sizes.tsv -O data/downloads/hg38.chrom.sizes
+
+# download reference blacklist regions 
+wget https://www.encodeproject.org/files/ENCFF356LFX/@@download/ENCFF356LFX.bed.gz -O data/downloads/blacklist.bed.gz
+
+```
+
+### Step 3
+
+We then download and merge  [ENCSR868FGK](https://www.encodeproject.org/experiments/ENCSR868FGK) ATAC-seq reads in bam format using the commands below. 
+
+```
+# download bam files
+
+wget https://www.encodeproject.org/files/ENCFF077FBI/@@download/ENCFF077FBI.bam -O data/downloads/rep1.bam
+wget https://www.encodeproject.org/files/ENCFF128WZG/@@download/ENCFF128WZG.bam -O data/downloads/rep2.bam
+wget https://www.encodeproject.org/files/ENCFF534DCE/@@download/ENCFF534DCE.bam -O data/downloads/rep3.bam
+
+# merge and index bam files
+
+samtools merge -f data/downloads/merged_unsorted.bam data/downloads/rep1.bam  data/downloads/rep2.bam  data/downloads/rep3.bam
+samtools sort -@4 data/downloads/merged_unsorted.bam -o data/downloads/merged.bam
+samtools index data/downloads/merged.bam
+
+```
