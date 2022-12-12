@@ -1,0 +1,1 @@
+Here we provide a step-by-step guide to training and evaluating chrombpnet models using the K562 bulk ATAC-seq data [(ENCSR868FGK)](https://www.encodeproject.org/experiments/ENCSR868FGK). 
