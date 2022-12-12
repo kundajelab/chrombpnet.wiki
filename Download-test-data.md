@@ -27,7 +27,7 @@ wget https://www.encodeproject.org/files/ENCFF356LFX/@@download/ENCFF356LFX.bed.
 
 ## Step 3
 
-We then download and merge  [ENCSR868FGK](https://www.encodeproject.org/experiments/ENCSR868FGK) ATAC-seq reads in bam format using the commands below. 
+We then download [ENCSR868FGK](https://www.encodeproject.org/experiments/ENCSR868FGK) ATAC-seq reads in bam format using the commands below. 
 
 ```
 # download bam files
@@ -35,11 +35,5 @@ We then download and merge  [ENCSR868FGK](https://www.encodeproject.org/experime
 wget https://www.encodeproject.org/files/ENCFF077FBI/@@download/ENCFF077FBI.bam -O data/downloads/rep1.bam
 wget https://www.encodeproject.org/files/ENCFF128WZG/@@download/ENCFF128WZG.bam -O data/downloads/rep2.bam
 wget https://www.encodeproject.org/files/ENCFF534DCE/@@download/ENCFF534DCE.bam -O data/downloads/rep3.bam
-
-# merge and index bam files
-
-samtools merge -f data/downloads/merged_unsorted.bam data/downloads/rep1.bam  data/downloads/rep2.bam  data/downloads/rep3.bam
-samtools sort -@4 data/downloads/merged_unsorted.bam -o data/downloads/merged.bam
-samtools index data/downloads/merged.bam
 
 ```
