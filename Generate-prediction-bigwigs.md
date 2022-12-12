@@ -5,8 +5,13 @@ The script `chrombpnet_predict_to_bigwig` can be invoked to generate bigwigs con
 ### Usage
 ```
 chrombpnet_predict_to_bigwig [-h] -bm BIAS_MODEL -cm CHROMBPNET_MODEL -cmb CHROMBPNET_MODEL_NB -r REGIONS -g GENOME -c CHROM_SIZES -o OUT_PREFIX [-b BATCH_SIZE] [-t TQDM]  [-d DEBUG_CHR [DEBUG_CHR ...]]
+```
 
--bm BIAS_MODEL, --bias-model BIAS_MODEL, Path to bias model h5
+### Input Format
+
+```
+-bm BIAS_MODEL, --bias-model BIAS_MODEL, 
+                        Path to bias model h5
 -cm CHROMBPNET_MODEL, --chrombpnet-model CHROMBPNET_MODEL
                         Path to chrombpnet model h5
 -cmb CHROMBPNET_MODEL_NB, --chrombpnet-model-nb CHROMBPNET_MODEL_NB
@@ -21,10 +26,16 @@ chrombpnet_predict_to_bigwig [-h] -bm BIAS_MODEL -cm CHROMBPNET_MODEL -cmb CHROM
 -o OUT_PREFIX, --out-prefix OUT_PREFIX
                         Output bigwig file
 -b BATCH_SIZE, --batch-size BATCH_SIZE
--t TQDM, --tqdm TQDM  Use tqdm. If yes then you need to have it installed.
+                        Batch size for model predictions
+-t TQDM, --tqdm TQDM 
+                        Use tqdm to get progress bar.
 -d DEBUG_CHR [DEBUG_CHR ...], --debug-chr DEBUG_CHR [DEBUG_CHR ...]
                         Run for specific chromosomes only (e.g. chr1 chr2) for
                         debugging
 ```
+### Output Format
 
+The script generates the following files,
+
+- OUT_PREFIX
 
