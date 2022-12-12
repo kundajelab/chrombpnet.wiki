@@ -1,8 +1,13 @@
-## Generate ChromBPNet predictions on given regions and output to a bigwig file. 
-
 The script `chrombpnet_predict_to_bigwig` can be invoked to generate bigwigs containing predictions on a set of input regions. Please provide absolute paths to this script. 
 
-### Usage
+## Usage
+
+```
+chrombpnet_predict_to_bigwig [-h] -bm BIAS_MODEL -cm CHROMBPNET_MODEL -cmb CHROMBPNET_MODEL_NB -r REGIONS -g GENOME -c CHROM_SIZES -o OUT_PREFIX [-b BATCH_SIZE] [-t TQDM]  [-d DEBUG_CHR [DEBUG_CHR ...]]
+```
+
+## Example Usage
+
 ```
 chrombpnet_predict_to_bigwig [-h] -bm BIAS_MODEL -cm CHROMBPNET_MODEL -cmb CHROMBPNET_MODEL_NB -r REGIONS -g GENOME -c CHROM_SIZES -o OUT_PREFIX [-b BATCH_SIZE] [-t TQDM]  [-d DEBUG_CHR [DEBUG_CHR ...]]
 ```
@@ -35,7 +40,12 @@ chrombpnet_predict_to_bigwig [-h] -bm BIAS_MODEL -cm CHROMBPNET_MODEL -cmb CHROM
 ```
 ### Output Format
 
-The script generates the following files,
+The following siz files are created using the `output_prefix` as prefix for the output. Note that prefix can include a directory path and name for the output file.
 
-- OUT_PREFIX
+- `output_prefix`bias.bw: Predictions from `bias.h5` model in the input regions
+- `output_prefix`_w_bias.bw: Predictions from `chrombpnet.h5` model in the input regions
+- `output_prefix`_wo_bias.bw: Predictions from `chrombpnet_nobias.h5` model in the input regions
+- `output_prefix`bias.stats.txt : Min, Max and Quantiles of predictions from `bias.h5` model in the input regions
+- `output_prefix`_w_bias.stats.txt : Min, Max and Quantiles of predictions from `chrombpnet.h5` model in the input regions
+- `output_prefix`_wo_bias.stats.txt : Min, Max and Quantiles of predictions from `chrombpnet_nobias.h5` model in the input regions
 
