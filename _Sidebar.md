@@ -6,7 +6,7 @@
   * [Training bias-factorized ChromBPNet model](https://github.com/kundajelab/chrombpnet/wiki/ChromBPNet-training)
   * [Training BPNet bias model](https://github.com/kundajelab/chrombpnet/wiki/Bias-model-training)
 * [Tools Overview](https://github.com/kundajelab/chrombpnet/wiki/Tools-overview)
-  * [Prediction bigwigs](https://github.com/kundajelab/chrombpnet/wiki/Prediction-bigwigs)
+  * [Prediction bigwigs](https://github.com/kundajelab/chrombpnet/wiki/Generate-prediction-bigwigs)
   * [Contribution score bigwigs](https://github.com/kundajelab/chrombpnet/wiki/Contribution-score-bigwigs)
   * [Denovo motif discovery](https://github.com/kundajelab/chrombpnet/wiki/Denovo-motif-discovery)
   * [Marginal footprinting](https://github.com/kundajelab/chrombpnet/wiki/Marginal-footprinting)
