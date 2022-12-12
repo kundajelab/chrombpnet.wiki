@@ -1,3 +1,4 @@
+
 ## Usage
 
 ```
@@ -9,26 +10,38 @@ The following assumptions are made with this script - make changes accordingly i
 - The script is designed to work only with SNPs - so make sure reference and alternate allele are just one character. 
 - The script returns the following three effect scores - 
     - log counts difference in alternate allele and reference allele predictions (`log_counts_diff`)
-    - Sum of absolute difference in log probabilites per base (`log_probs_diff_abs_sum`) between alternate allele and reference allele predictions 
+    - Sum of absolute difference in log probabilities per base (`log_probs_diff_abs_sum`) between alternate allele and reference allele predictions 
     - Jensenshannon distance between alternate allele profile probability predictions and reference allele profile probability predictions (`probs_jsd_diff`).
 - Carefully read the input format of `snp_data_tsv` below.
-- The input sequence length (`inputlen`) is inferred from the model. In chrombpnet models the `inputlen` used is an even number to ensure symmtery. So here we insert the allele at `inputlen`//2 locus (assuming 0-based indexing of sequence `[0,inputlen)`) - which means that the sequence left of allele is 1bp longer than the sequence right of allelle.
+- The input sequence length (`inputlen`) is inferred from the model. In chromBPNet models the `inputlen` used is an even number to ensure symmetry. So here we insert the allele at `inputlen`//2 locus (assuming 0-based indexing of sequence `[0,inputlen)`) - which means that the sequence left of allele is 1bp longer than the sequence right of allele.
 - If the reference/alternate allele are at the edge of chromosome - preventing us from generating an `inputlen` sequence - we will ignore this SNP and print the locus information of the ignored SNP. This might result in the final number of output SNPs being predicted on being smaller than the given input SNPs. Read the output format section to see how this effects the final output.
 
 ## Example Usage
 
 ```
-chrombpnet_score_snps -i subsample_test.csv -g genomw.fa -m /path/to/model.hdf5 -o /path/to/store/output -bs 64
+chrombpnet_score_snps -i subsample_test.csv -g genome.fa -m /path/to/model.hdf5 -o /path/to/store/output -bs 64
 ```
 
 ## Input Format
 
 - snp_data_tsv: A TSV file with the following 5 columns -  chr, position (0-based) to insert the allele, reference allele, alternate alllele, meta-data. You can leave the meta-data empty too. 
-    - Meta-data column can be used to provide the following information such as p-value significance of the SNP, observed effect scores etc. This information will be added as column information to the output `variant_scores.tsv` (see below) which you can use for downtream analysis. For example look at the input tsv file that I use here - `subsample_test.csv` where the meta-data provides multiple SNP related information such as significance and observed effect scores as comma-seperated values. Provide any SNP related information to this column as **comma-seperated values**.
+    - Meta-data column can be used to provide the following information such as p-value significance of the SNP, observed effect scores etc. This information will be added as column information to the output `variant_scores.tsv` (see below) which you can use for downtream analysis. Provide any SNP related information to this column as **comma separated values**.
     - The reference genome loader used is `pyfaidx` which is 0-based and hence the allele position provided in `snp_data_tsv` is expected to be 0-based too. Always check if you are inserting the allele correctly by using the code in the `debug_mode_on`.
     - Make sure there are no duplicate rows in this file.
-- genome_fasta: Reference geneome fasta. 
-- model_hdf5: Model in hdf5 format.
+    - Example `snp_data_tsv` with 7 snp insertions looks as follows. The neta-data column provides observed effect scores comma separated with ground truth labels.
+
+```
+chr17   18967175        A       G       1.9114519946647748,1
+chr4    176935912       C       A       3.2978830709253413,1
+chr1    144534082       C       T       -2.6229086754131736,1
+chr17   19015380        T       A       5.703283573989607,1
+chr1    191859377       A       G       0.021914150011206716,0
+chr1    157776262       T       G       0.007600049165843743,0
+chr1    179303792       G       A       0.0013620075140122916,0
+```
+
+- genome_fasta: Reference genome fasta. 
+- model_hdf5: Model in .h5 format.
 - output_dir: Directory to store the output files. Make sure the directory already exists. The code generates two output files described below in output format section.
 - batch_size: Batch size to use for model predictions.
 - debug_mode_on: Takes a value of 1 or 0. This is by default set to 0. When set to 1 we score only the first 5 SNPs in `snp_data_tsv`. In addition we also print to the console the right and left flank of the locus where the SNP is being inserted in. You can check if these flanks match with the flanks as reported in existing databases such as dbSNP (https://www.ncbi.nlm.nih.gov/snp/). If it does not your position values in `snp_data_tsv` will need correction.
