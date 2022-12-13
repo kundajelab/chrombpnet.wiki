@@ -33,6 +33,14 @@ wget https://www.encodeproject.org/files/ENCFF333TAT/@@download/ENCFF333TAT.bed.
 
 - If you are downloading the data from the [ENCODE portal](https://www.encodeproject.org/) you can download the peaks flagged default for ATAC-seq datasets. For DNASE-seq datasets you might have to use MACS2 and follow the ENCODE ATAC-seq protocol for peak-calling.
 
+
+- Ensure that the peak regions do not intersect with the blacklist regions (extended by 1057 bp on both sides).
+
+```
+bedtools slop -i ~/data/downloads/blacklist.bed.gz -g ~/data/downloads/hg38.chrom.sizes -b 1057 > ~/data/downloads/temp.bed
+bedtools intersect -v -a ~/data/downloads/overlap.bed.gz -b ~/data/downloads/temp.bed  > ~/data/peaks_no_blacklist.bed
+```
+
 ## Define train, validation and test chromosome splits
 
 For chrombpnet model training we split the dataset by chromosomes for training, validation and testing. Run the commands below to generate  the  `json` formatted files containing the splits. The script is programmed to generate five json files each with a different fold (split) information for hg38 human reference genome. You can choose any fold for model training. For the purpose of this tutorial we will use `~/data/splits/fold_0.json`
