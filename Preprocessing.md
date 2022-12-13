@@ -45,7 +45,7 @@ chrombpnet_make_splits -o data/splits/
 Note: this script is a wrapper for the python file: `chrombpnet/helpers/make_chr_splits/splits.py`
 If you want to mention custom splits please edit the `splits.py` file directly and make sure that the output json formatting is consistent with the current formatting in `splits.py` (the formatting is important for all the scripts being used in this tutorial).
 
-## Generate Non-peaks (background regions)
+## Generate non-peaks (background regions)
 
 Here we will generate non-peak background regions that GC-match with the peak regions. We will use the non-peaks regions to train and evaluate a bias model. We will also use these regions in chrombpnet model training and as background regions to get marginal footprints. There are two key steps to this process -
 
