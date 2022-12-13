@@ -21,7 +21,7 @@ samtools index data/downloads/merged.bam
 - The input files downloaded for [ENCSR868FGK](https://github.com/kundajelab/chrombpnet/wiki/Download-test-data) ATAC-seq paired-end data in the tutorial were appropriately filtered and duplicated using the [ENCODE ATAC-seq protocol](https://github.com/ENCODE-DCC/atac-seq-pipeline), so do nothing for the tutorial.
 - If you are downloading the data from [ENCODE portal](https://www.encodeproject.org/), download the filtered bams for paired-end data and  unfiltered bams for single-end data. For filtered bams no further filtering or deduplications is required. For the unfiltered bam files filter for quality metrics using (`samtools view -b -@50 -F780 -q30`)
  
-## Peak-Calling
+## Peak-calling
 
 - We recommend using relaxed peak-calls (MACS2 with p-value parameter threshold set to 0.01) similar to the overlap peaks specifications in [ENCODE ATAC-seq protocol](https://github.com/ENCODE-DCC/atac-seq-pipeline).
 - For the tutorial experiment ENCSR868FGK relaxed peak call are already provided on ENCODE portal and be downloaded as follows - 
