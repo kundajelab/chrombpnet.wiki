@@ -56,4 +56,5 @@ evaluation\
 ```
 Following are some things to keep in mind when using custom datasets:
 
--
+- `profile_motifs.pdf` should only contain enzyme bias motifs. If you see any TF-motifs in `profile_motifs.pdf` and `counts_motifs.pdf` retrain the bias model `train_bias_model.sh` with bias threshold factor `-b` of 0.4/0.3 for ATAC and a value between 07-0.5 for DNASE.
+- In `bias_metrics.json` make sure that the counts pearsonr in peaks is less than < -0.2. Otherwise increase the bias threshold by 0.1/0.2. 
