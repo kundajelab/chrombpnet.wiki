@@ -35,7 +35,7 @@ wget https://www.encodeproject.org/files/ENCFF333TAT/@@download/ENCFF333TAT.bed.
 
 ## Define train, validation and test chromosome splits
 
-For chrombpnet model training we split the dataset by chromosomes for training, validation and testing. Run the commands below to generate  the  `json` formatted files containing the splits. The script is programmed to generate five json files each with a different fold (split) information. You can choose any fold for model training. For the purpose of this tutorial we will use `data/splits/fold_0.json`
+For chrombpnet model training we split the dataset by chromosomes for training, validation and testing. Run the commands below to generate  the  `json` formatted files containing the splits. The script is programmed to generate five json files each with a different fold (split) information for hg38 human reference genome. You can choose any fold for model training. For the purpose of this tutorial we will use `data/splits/fold_0.json`
 
 ```
 mkdir data/splits
