@@ -19,7 +19,7 @@ The following assumptions are made with this script - make changes accordingly i
 ## Example Usage
 
 ```
-chrombpnet_score_snps -i subsample_test.csv -g genome.fa -m /path/to/model.hdf5 -o /path/to/store/output -bs 64
+chrombpnet_score_snps -i subsample_test.tsv -g genome.fa -m /path/to/model.hdf5 -o /path/to/store/output -bs 64
 ```
 
 ## Input Format
