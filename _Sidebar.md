@@ -12,5 +12,7 @@
   * [Denovo motif discovery](https://github.com/kundajelab/chrombpnet/wiki/Denovo-motif-discovery)
   * [Marginal footprinting](https://github.com/kundajelab/chrombpnet/wiki/Marginal-footprinting)
   * [Variant effect prediction](https://github.com/kundajelab/chrombpnet/wiki/Variant-effect-prediction)
+  * [Custom sequence prediction](https://github.com/kundajelab/chrombpnet/wiki/Custom-sequence-prediction)
+  * [Custom sequence contributions](https://github.com/kundajelab/chrombpnet/wiki/Custom-sequence-contributions)
 * [FAQ](https://github.com/kundajelab/chrombpnet/wiki/FAQ)
 
