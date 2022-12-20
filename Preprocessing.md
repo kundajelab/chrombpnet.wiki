@@ -43,46 +43,74 @@ bedtools intersect -v -a ~/data/downloads/overlap.bed.gz -b ~/data/downloads/tem
 
 ## Define train, validation and test chromosome splits
 
-For ChromBPNet model training we split the dataset by chromosomes for training, validation and testing. Run the commands below to generate  the  `json` formatted files containing the splits. The script is programmed to generate five json files each with a different fold (split) information for hg38 human reference genome. You can choose any fold for model training. For the purpose of this tutorial we will use `~/data/splits/fold_0.json`
+For ChromBPNet model training we split the dataset by chromosomes for training, validation and testing. Run the commands below to generate  the  `json` formatted files containing the splits (`~/data/splits/fold_0.json`).
 
 ```
 mkdir ~/data/splits
-chrombpnet_make_splits -o ~/data/splits/
+chrombpnet prep splits 
 ```
 
-Note: this script is a wrapper for the python file: `chrombpnet/helpers/make_chr_splits/splits.py`
-If you want to mention custom splits please edit the `splits.py` file directly and make sure that the output json formatting is consistent with the current formatting in `splits.py` (the formatting is important for all the scripts being used in this tutorial).
+
+### Usage 
+
+```
+chrombpnet prep splits [-h] -op OUTPUT_PREFIX -c CHROM_SIZES -tcr [TEST_CHROMS [TEST_CHROMS ...]] -vcr
+                              [VALID_CHROMS [VALID_CHROMS ...]]
+```
+
+### Input Format
+
+```
+required arguments:
+  -op OUTPUT_PREFIX, --output_prefix OUTPUT_PREFIX
+                        Path prefix to store the fold information (appended with .json)
+  -c CHROM_SIZES, --chrom-sizes CHROM_SIZES
+                        TSV file with chromosome sizes. All chromosomes from the first column of chrom sizes file are used
+  -tcr [TEST_CHROMS [TEST_CHROMS ...]], --test-chroms [TEST_CHROMS [TEST_CHROMS ...]]
+                        Chromosomes to use for test
+  -vcr [VALID_CHROMS [VALID_CHROMS ...]], --valid-chroms [VALID_CHROMS [VALID_CHROMS ...]]
+                        Chromosomes to use for validation
+```
+
 
 ## Generate non-peaks (background regions)
 
-Here we will generate non-peak background regions that GC-match with the peak regions. We will use the non-peaks regions to train and evaluate a bias model. We will also use these regions in ChromBPNet model training and as background regions to get marginal footprints. There are two key steps to this process -
+Here we will generate non-peak background regions that GC-match with the peak regions. We will use the non-peaks regions to train and evaluate a bias model. We will also use these regions in ChromBPNet model training and as background regions to get marginal footprints. 
 
-### Step 1
-
-Firstly, we will start by dividing the entire genome into overlapping bins of inputlen regions. ChromBPNet models are trained on inputlen of 2114, so we will divide the entire genome into overlapping bins of length of 2114 input length and calculate their gc-fraction value.
-
-For convenience the genome wide buckets we created on human genome (hg38) reference can be downloaded as follows -
+### Usage
 
 ```
-wget http://mitra.stanford.edu/kundaje/anusri/chrombpnet_downloads/genomewide_gc_hg38_stride_1000_inputlen_2114.bed -O ~/data/downloads/genomewide_gc_hg38_stride_1000_inputlen_2114.bed
+chrombpnet prep nonpeaks [-h] -g GENOME -o OUTPUT_PREFIX -p PEAKS -c CHROM_SIZES -fl CHR_FOLD_PATH [-il INPUTLEN] [-s STRIDE]
+                                [-npr NEG_TO_POS_RATIO_TRAIN] [-br BLACKLIST_REGIONS]
 ```
 
-To generate this file directly from the scripts run the command below -
+### Input Format
 
 ```
-chrombpnet_genomewide_gc -g ~/data/downloads/hg38.fa -o ~/data/downloads/genomewide_gc_hg38_stride_1000_inputlen_2114 -f 2114 -s 1000
+quired arguments:
+  -g GENOME, --genome GENOME
+                        reference genome file
+  -o OUTPUT_PREFIX, --output-prefix OUTPUT_PREFIX
+                        output BED file prefix to store the gc content of binned genome. suffix .bed will be appended by the code. If
+                        the prefix contains a directory path make sure it exists.
+  -p PEAKS, --peaks PEAKS
+                        10 column bed file of peaks. Sequences and labels will be extracted centered at start (2nd col) + summit (10th
+                        col).
+  -c CHROM_SIZES, --chrom-sizes CHROM_SIZES
+                        Chrom sizes file
+  -fl CHR_FOLD_PATH, --chr-fold-path CHR_FOLD_PATH
+                        Fold information - dictionary with test,valid and train keys and values with corresponding chromosomes
+
+optional arguments:
+  -il INPUTLEN, --inputlen INPUTLEN
+                        inputlen to use to make bins and find gc content
+  -s STRIDE, --stride STRIDE
+                        stride to use for shifting the bins
+  -npr NEG_TO_POS_RATIO_TRAIN, --neg-to-pos-ratio-train NEG_TO_POS_RATIO_TRAIN
+                        Ratio of negatives to positives to sample in training set (test set always has 1:1 positive to negatives ratio
+  -br BLACKLIST_REGIONS, --blacklist-regions BLACKLIST_REGIONS
+                        TSV file with 3 columns - chr, start, end
 ```
-
-### Step 2
-
-Secondly, we will filter the regions from the genome-wide buckets created from the above step such that they do not fall in peak regions or blacklist regions but have similar GC-distribution as the peaks.
-
-```
-mkdir ~/data/negatives_data
-step3_get_background_regions.sh ~/data/downloads/hg38.fa ~/data/downloads/hg38.chrom.sizes ~/data/downloads/blacklist.bed.gz ~/data/downloads/overlap.bed.gz 2114 ~/data/downloads/genomewide_gc_hg38_stride_1000_inputlen_2114.bed ~/data/negatives_data ~/data/splits/fold_0.json
-```
-
-
 Following are some things to keep in mind when using custom datasets 
 
 - `~/data/negatives_data/negatives_with_summit.bed` is the non-peaks file we will be using for further analysis next.
