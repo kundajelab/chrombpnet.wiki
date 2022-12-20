@@ -42,7 +42,7 @@ optional arguments:
 The following files are created using the `output_prefix` as prefix for the output. 
 
 > **Note:**
-> Note that prefix can include a directory path and name for the output file. Make sure that the directory in `output_prefix` exists. 
+> Note that prefix can include a directory path and prefix for the output file. Make sure that the directory in `output_prefix` exists. 
 > Make sure that regions in the input bed file can be expanded to `inputlen` (2114) regions without overflowing out of the chromosomes. If this condition is not satisfied the program will return with a error.
 
 - `output_prefix`_bias.bw: Predictions from `bias.h5` model in the input regions
