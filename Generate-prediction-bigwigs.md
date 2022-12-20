@@ -1,51 +1,52 @@
-The script `chrombpnet_predict_to_bigwig` can be invoked to generate bigwigs containing predictions on a set of input regions. Please provide absolute paths to this script. 
+The script `chrombpnet pred_bw` can be invoked to generate bigwigs containing predictions on a set of input regions. 
 
 ## Usage
 
 ```
-chrombpnet_predict_to_bigwig [-h] -bm BIAS_MODEL -cm CHROMBPNET_MODEL -cmb CHROMBPNET_MODEL_NB -r REGIONS -g GENOME -c CHROM_SIZES -o OUT_PREFIX [-b BATCH_SIZE] [-t TQDM]  [-d DEBUG_CHR [DEBUG_CHR ...]]
+chrombpnet pred_bw [-h] -bm BIAS_MODEL -cm CHROMBPNET_MODEL -cmb CHROMBPNET_MODEL_NB -r REGIONS -g GENOME -c CHROM_SIZES -o OUT_PREFIX [-b BATCH_SIZE] [-t TQDM]  [-d DEBUG_CHR [DEBUG_CHR ...]]
 ```
 
-## Example Usage
-
-```
-chrombpnet_predict_to_bigwig [-h] -bm BIAS_MODEL -cm CHROMBPNET_MODEL -cmb CHROMBPNET_MODEL_NB -r REGIONS -g GENOME -c CHROM_SIZES -o OUT_PREFIX [-b BATCH_SIZE] [-t TQDM]  [-d DEBUG_CHR [DEBUG_CHR ...]]
-```
 
 ### Input Format
 
 ```
--bm BIAS_MODEL, --bias-model BIAS_MODEL, 
-                        Path to bias model h5
--cm CHROMBPNET_MODEL, --chrombpnet-model CHROMBPNET_MODEL
-                        Path to chrombpnet model h5
--cmb CHROMBPNET_MODEL_NB, --chrombpnet-model-nb CHROMBPNET_MODEL_NB
-                        Path to chrombpnet no bias model h5
--r REGIONS, --regions REGIONS
-                        Must be a narrowPeak file, and must have 10 columns, with values minimally for chr, start, end and summit (10th 
-                        column). Every region is centered at start + summit internally, across all regions.
--g GENOME, --genome GENOME
+required arguments:
+  -bm BIAS_MODEL, --bias-model BIAS_MODEL
+                        Path to bias model h5 (atleast one of -bm, -cm, -cmb is  reqd)
+  -cm CHROMBPNET_MODEL, --chrombpnet-model CHROMBPNET_MODEL
+                        Path to chrombpnet model h5 (atleast one of -bm, -cm, -cmb is reqd)
+  -cmb CHROMBPNET_MODEL_NB, --chrombpnet-model-nb CHROMBPNET_MODEL_NB
+                        Path to chrombpnet no bias model h5 (atleast one of -bm, -cm, -cmb is reqd)
+  -r REGIONS, --regions REGIONS
+                        10 column bed file of regions for prediction
+  -g GENOME, --genome GENOME
                         Genome fasta
--c CHROM_SIZES, --chrom-sizes CHROM_SIZES
+  -c CHROM_SIZES, --chrom-sizes CHROM_SIZES
                         Chromosome sizes 2 column tab-separated file
--o OUT_PREFIX, --out-prefix OUT_PREFIX
-                        Output bigwig file
--b BATCH_SIZE, --batch-size BATCH_SIZE
-                        Batch size for model predictions
--t TQDM, --tqdm TQDM 
-                        Use tqdm to get progress bar.
--d DEBUG_CHR [DEBUG_CHR ...], --debug-chr DEBUG_CHR [DEBUG_CHR ...]
-                        Run for specific chromosomes only (e.g. chr1 chr2) for
-                        debugging
+  -op OUTPUT_PREFIX, --output-prefix OUTPUT_PREFIX
+                        Output prefix for bigwig files
+
+optional arguments:
+  -os OUTPUT_PREFIX_STATS, --output-prefix-stats OUTPUT_PREFIX_STATS
+                        Output stats on bigwig
+  -bs BATCH_SIZE, --batch-size BATCH_SIZE
+                        batch size to use for prediction
+  -t TQDM, --tqdm TQDM  Use tqdm. If yes then you need to have it installed.
+  -d DEBUG_CHR [DEBUG_CHR ...], --debug-chr DEBUG_CHR [DEBUG_CHR ...]
+                        Run for specific chromosomes only (e.g. chr1 chr2) for debugging
+  -bw BIGWIG, --bigwig BIGWIG
+                        If provided .h5 with predictions are output along with calculated metrics considering bigwig as groundtruth.
 ```
 ### Output Format
 
-The following siz files are created using the `output_prefix` as prefix for the output. Note that prefix can include a directory path and name for the output file.
+The following files are created using the `output_prefix` as prefix for the output. 
 
-- `output_prefix`bias.bw: Predictions from `bias.h5` model in the input regions
-- `output_prefix`_w_bias.bw: Predictions from `chrombpnet.h5` model in the input regions
-- `output_prefix`_wo_bias.bw: Predictions from `chrombpnet_nobias.h5` model in the input regions
-- `output_prefix`bias.stats.txt : Min, Max and Quantiles of predictions from `bias.h5` model in the input regions
-- `output_prefix`_w_bias.stats.txt : Min, Max and Quantiles of predictions from `chrombpnet.h5` model in the input regions
-- `output_prefix`_wo_bias.stats.txt : Min, Max and Quantiles of predictions from `chrombpnet_nobias.h5` model in the input regions
+> **Note:**
+> Note that prefix can include a directory path and name for the output file. Make sure that the directory in `output_prefix` exists. 
+> Make sure that regions in the input bed file can be expanded to `inputlen` (2114) regions without overflowing out of the chromosomes. If this condition is not satisfied the program will return with a error.
 
+- `output_prefix`_bias.bw: Predictions from `bias.h5` model in the input regions
+- `output_prefix`_chrombpnet.bw: Predictions from `chrombpnet.h5` model in the input regions
+- `output_prefix`_chrombpnet_nobias.bw: Predictions from `chrombpnet_nobias.h5` model in the input regions
+
+If bigwig is provided, individual predictions at each of the input regions is out to a `.h5` along with metrics - pearsonr on count and jsd on profile head. 
