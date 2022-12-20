@@ -1,27 +1,46 @@
-To do motif discovery run [tfmodisco-lite](https://github.com/jmschrei/tfmodisco-lite/) using the command line tool `modisco` which comes with the ChromBPNet [installation](https://github.com/kundajelab/chrombpnet/wiki/Installation). This tool will (1) consolidate predictive motifs from a set of sequences and their corresponding [contribution scores](https://github.com/kundajelab/chrombpnet/wiki/Contribution-score-bigwigs), and (2) generates a report.
+To do motif discovery with [tfmodisco-lite](https://github.com/jmschrei/tfmodisco-lite/) and to generates reports with TOMTOM motif annotations we provide the following command.
 
-## Usage
-
-### Step 1
-To consolidate motifs from contribution scores ('.h5' output from [Contribution score bigwigs](https://github.com/kundajelab/chrombpnet/wiki/Contribution-score-bigwigs)) run 
+### Usage
 
 ```
-modisco motifs -i data.counts_scores.h5 -n 200000 -o modisco_counts_output.h5 -w 500 
-modisco motifs -i data.profile_scores.h5 -n 200000 -o modisco_profile_output.h5 -w 500  
- 
-```
-
-### Step 2
-
-To generate html report of consolidated motifs and to match them to an existing database run 
-
-```
-modisco report -i modisco_counts_output.h5 -o report/ -s report/ -m motifs.txt  
-modisco report -i modisco_profile_output.h5 -o report/ -s report/ -m motifs.txt  
+hrombpnet modisco_motifs [-h] -i H5PY -n MAX_SEQLETS -op OUTPUT_PREFIX [-l N_LEIDEN] [-w WINDOW] [-v]
 
 ```
 
-This command will take the results from the Step 1 run, as well as a reference database of motifs (such as `link to meme.txt` provided with `-m` argument) to compare the extracted patterns to, and generate a HTML report. Each pattern that is extracted by tfmodisco-lite is compared against the database of motifs using [TOMTOM](https://meme-suite.org/meme/tools/tomtom) to match them with prior knowledge.
+### Input Format
+
+
+```
+required arguments:
+  -i H5PY, --h5py H5PY  A legacy h5py file containing the one-hot encoded sequences and shap scores.
+  -n MAX_SEQLETS, --max-seqlets MAX_SEQLETS
+                        The maximum number of seqlets per metacluster.
+  -op OUTPUT_PREFIX, --output-prefix OUTPUT_PREFIX
+                        The path to the output file.
+
+optional arguments:
+  -l N_LEIDEN, --n-leiden N_LEIDEN
+                        The number of Leiden clusterings to perform with different random seeds.
+  -w WINDOW, --window WINDOW
+                        The window surrounding the peak center that will be considered for motif discovery.
+  -v, --verbose         Controls the amount of output from the code.
+```
+
+### Output Format
+
+>**Note:** 
+>Note that prefix can include a directory path and prefix for the output file. Make sure that the directory in output_prefix exists.
+
+The output from the command will include the following:
+
+- `output_prefix`_modisco.h5": A TF-Modisco lite object (for more information read - [tfmodisco-lite](https://github.com/jmschrei/tfmodisco-lite/))
+- `output_prefix`_reports: A directory containing the following objects
+   - `motifs.pdf`: An pdf link to view the modisco report. This report will contain the CWM representations of the motifs consolidated from the contribution scores along with the three closes matching hits from TOMTOM. 
+   - `motifs.html`: An html link to view the modisco report. This report will contain the CWM representations of the motifs consolidated from the contribution scores along with the three closes matching hits from TOMTOM. 
+   - `.png`: Images corresponding to the CWMs summarized from the scores and the TOMTOM closes match PWMs.
+
+
+
 
 
 
