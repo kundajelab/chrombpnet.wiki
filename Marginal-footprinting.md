@@ -1,58 +1,46 @@
 
 The marginal footprinting algorithm can be described in the following three steps -  (1) Insert a given motif's center in the center of background regions to make synthetic sequences. (2) Find profile probability predictions for the synthetic sequences created for a given motif. (3) Find profile probability predictions for the reverse complement of the given synthetic sequences and then reverse the predictions. (4) Average the prediction in (2) and (3) to get footprints for a given synthetic sequence. (3) Average the footprints across all the synthetic sequences to get marginal footprint for a given motif.
 
-## Usage
+## #Usage
 
 ```
-chrombpnet_marginal_footprints -g [genome_fasta] -r [regions] -fl [folds] -m [model_h5] -bs [batch_size] -o [output_prefix] -pwm_f [motifs_to_pwm_file] 
-```
-
-## Example Usage
-
-```
-chrombpnet_marginal_footprints -g genome.fa -r /path/to/bed_file -fl fold0.json -m /path/to/model.h5 -o /path/to/output_dir/output_prefix -pwm_f /path/to/motif_to_pwm.tsv
+chrombpnet footprints [-h] -m MODEL_H5 -r REGIONS -g GENOME -fl CHR_FOLD_PATH -op OUTPUT_PREFIX -pwm_f MOTIFS_TO_PWM
+                             [-bs BATCH_SIZE] [--ylim YLIM]
 ```
 
 ## Input Format
 
-- genome_fasta: Reference geneome fasta.
-- regions: Must be a narrowPeak files, and must have 10 columns, with values minimally for chr, start, end and summit (10th column). Every region is centered at start + summit internally, across all files. 
-- folds: Json file containing train,test and valid chromosome folds. Similar format to what was used in training.
-- model_h5: Model in hdf5 format.
-- batch_size: Batch size to use for model predictions.
-- output_prefix: Output prefix path and name to use. See Output format section below to understand how this is used.
---motifs_to_pwm_file:  Path to a TSV file containing motifs in first column (e.g. `Tn5`) and motif string (e.g. `GCACAGTACAGAGCTG`) to use for footprinting in second column. A default file is provided in the data folder (https://github.com/kundajelab/chrombpnet/tree/master/data/motif_to_pwm.tsv)
---ylim: optional argument to specify the lower and upper y-axis values for the generated plot. This is a tuple of float/int values (lower y-lim bound for plotting, upper-ylim bound for plotting). Default is to not use this argument and auto-calculate the y-axis range.
-
-Example  https://github.com/kundajelab/chrombpnet/tree/master/data/motif_to_pwm.tsv can be used as a default and contains the following:
 ```
-tn5_1    GCACAGTACAGAGCTG
-tn5_2    GTGCACAGTTCTAGAGTGTGCAG
-tn5_3    CCTCTACACTGTGCAGAA
-tn5_4    GCACAGTTCTAGACTGTGCAG
-tn5_5    CTGCACAGTGTAGAGTTGTGC
-dnase_1    TTTACAAGTCCA
-dnase_2    TGTACTTACGAA
-NRF1    GCGCATGCGC
-AP1    CGATATGACTCATCCC
-CTCF    TTGGCCACTAGGGGGCGCTAT
-ETS    CCGAAAGCGGAAGTGAGAC
-SP1    AAGGGGGCGGGGCCTAA
-RUNX    CCCTAACCACAGCCC
-NFKB    GCAAGGGAAATTCCCCAGG
-GATA+TAL    GGCTGGGGGGGGCAGATAAGGCC
-TAL    GGCTGGG
-NFYB    CCAGCCAATCAGAGC
-GABPA    GAAACCGGAAGTGGCC
-BACH1+MAFK    AACTGCTGAGTCATCCCG
-NRF1    CCCCGCGCATGCGCAGTGC
-HNF4G    CCGTTGGACTTTGGACCCTG
+required arguments:
+  -m MODEL_H5, --model-h5 MODEL_H5
+                        Path model .h5 file
+  -r REGIONS, --regions REGIONS
+                        10 column bed file of non-peak regions
+  -g GENOME, --genome GENOME
+                        Genome fasta
+  -fl CHR_FOLD_PATH, --chr-fold-path CHR_FOLD_PATH
+                        Fold information - dictionary with test,valid and train keys and values with corresponding chromosomes
+  -op OUTPUT_PREFIX, --output-prefix OUTPUT_PREFIX
+                        Output prefix for bigwig files
+  -pwm_f MOTIFS_TO_PWM, --motifs-to-pwm MOTIFS_TO_PWM
+                        Path to a TSV file containing motifs in first column and motif string to use for footprinting in second column
+
+optional arguments:
+  -bs BATCH_SIZE, --batch-size BATCH_SIZE
+                        batch size to use for prediction
+  --ylim YLIM           lower and upper y-limits for plotting the motif footprint, in the form of a tuple i.e. (0,0.8). If this is set
+                        to None, ylim will be autodetermined.
 ```
 
+- The argument `-pwm_f` is a path to a TSV file containing motifs in first column (e.g. `Tn5`) and motif string (e.g. `GCACAGTACAGAGCTG`) to use for footprinting in second column. A default file is provided in the data folder for reference (https://github.com/kundajelab/chrombpnet/blob/master/data/motif_to_pwm.TF.tsv)
 
 ## Output Format
 
-The following two files are created using the `output_prefix` as prefix for the output  Note prefix can include a directory path and name.
+>**Note:** 
+>Note that prefix can include a directory path and prefix for the output file. Make sure that the directory in output_prefix exists.
+>Make sure that regions in the input bed file can be expanded to inputlen (default to 2114) regions without overflowing out of the chromosomes. If this condition is not satisfied the program will return with a error.
+
+The following two files are created using the `output_prefix` as prefix for the output. 
 
 - `output_prefix`.footprints.h5: A h5 formatted file containing a dictionary with `motifs` as key names and average `model_h5` predictions as values.
 - `output_prefix`.`motif_name`.footprints.png: A set of png images each with the naming convention as follows - `output_prefix`.`motif_name`.footprints.png. `motif_name` is a value from the list of `motifs` input. And the image carries the center 200bp marginal footprint for that motif.
