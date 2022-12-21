@@ -1,4 +1,4 @@
-Welcome to the wiki for ChromBPNet! Here we provide a detailed overview of installation, preprocessing, downstream evaluation tools used with ChromBPNet.
+Welcome to the wiki for ChromBPNet! Here we provide a detailed overview of installation, preprocessing, training and downstream evaluation tools used with ChromBPNet.
 
 Please find an overview of the pages in the box to the right -->
 
