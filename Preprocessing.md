@@ -94,7 +94,7 @@ For general usage of this command you can run `chrombpnet prep nonpeaks -h` or r
 ### Usage
 
 ```
-chrombpnet prep nonpeaks [-h] -g GENOME -o OUTPUT_PREFIX -p PEAKS -c CHROM_SIZES -fl CHR_FOLD_PATH [-il INPUTLEN] [-s STRIDE]
+chrombpnet prep nonpeaks [-h] -g GENOME -o OUTPUT_PREFIX -p PEAKS -c CHROM_SIZES -fl CHR_FOLD_PATH [-il INPUTLEN] [-st STRIDE]
                                 [-npr NEG_TO_POS_RATIO_TRAIN] [-br BLACKLIST_REGIONS]
 ```
 
