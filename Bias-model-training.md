@@ -24,7 +24,7 @@ The command above outputs quality check report in two different formats - html a
 
 >The bias threshold factor is a single hyperparameter that will help you control all the above three factors. For starters we recommend using 0.5 for "ATAC" assay type and 0.8 for "DNASE" assay type. To understand in detail how to tune this hyperparameter refer to [FAQ](https://github.com/kundajelab/chrombpnet/wiki/FAQ) or Input Format section below. 
 
-For general usage of this command you can run `chrombpnet bias pipeline -h` or refer to the documentation below. This command is intended to train and do quality checks on the bias model. You also have the option of performing the entire pipeline in two individual commands `chrombpnet train` and `chrombpnet qc`. 
+For general usage of this command you can run `chrombpnet bias pipeline -h` or refer to the documentation below. This command is intended to train and do quality checks on the bias model. You also have the option of performing the entire pipeline in two individual commands `chrombpnet bias train` and `chrombpnet bias qc`. 
  
 
 ### Usage 
