@@ -16,7 +16,7 @@ chrombpnet bias pipeline \
 
 For general usage of this command you can run `chrombpnet bias pipeline -h` or refer to the documentation below. This command is intended to train and do quality checks on the bias model. You also have the option of performing the entire pipeline in two individual commands `chrombpnet train` and `chrombpnet qc`. 
 
-The command above outputs quality check report in two different formats - html and pdf. For your convenience and reference we provide links to both the outputs here - [html]((https://storage.googleapis.com/chrombpnet_data/bias_model/evaluation/k562_overall_report.html) and [pdf](https://storage.googleapis.com/chrombpnet_data/bias_model/evaluation/k562_overall_report.pdf). 
+The command above outputs quality check report in two different formats - html and pdf. For your convenience and reference we provide links to both the outputs here - [html](https://storage.googleapis.com/chrombpnet_data/bias_model/evaluation/k562_overall_report.html) and [pdf](https://storage.googleapis.com/chrombpnet_data/bias_model/evaluation/k562_overall_report.pdf). 
 
 ### Usage 
 
