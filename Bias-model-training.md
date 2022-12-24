@@ -1,4 +1,4 @@
-To achieve good bias correction, it is important to have a good and complete bias model. While bias models can be transferred across experiments done under similar settings, one might need to train a new bias model when the experiment conditions change. In this section of the tutorial we detail the command by which one can train their own bias model using again the [downloaded](https://github.com/kundajelab/chrombpnet/wiki/Download-test-data) and [preprocessed](https://github.com/kundajelab/chrombpnet/wiki/Preprocessing) tutorial data.
+To achieve good bias correction it is important to have a good and complete bias model. While bias models can be transferred across experiments done under similar settings (access a list of pretrained bias models here), one might need to train a new bias model when the experiment conditions change. In this section of the tutorial we detail the command by which one can train their own bias model using again the [downloaded](https://github.com/kundajelab/chrombpnet/wiki/Download-test-data) and [preprocessed](https://github.com/kundajelab/chrombpnet/wiki/Preprocessing) tutorial data.
 
 ```
 chrombpnet bias pipeline \
@@ -14,20 +14,18 @@ chrombpnet bias pipeline \
   -fp k562 \
 ```
 
-For general usage of this command you can run `chrombpnet bias pipeline -h` or refer to the documentation below. This command is intended to train and do quality checks on the bias model. You also have the option of performing the entire pipeline in two individual commands `chrombpnet train` and `chrombpnet qc`. 
- 
-
 The command above outputs quality check report in two different formats - html and pdf. For your convenience and reference we provide links to both the outputs here - [html](https://storage.googleapis.com/chrombpnet_data/bias_model/evaluation/k562_overall_report.html) and [pdf](https://storage.googleapis.com/chrombpnet_data/bias_model/evaluation/k562_overall_report.pdf). 
-
 
 >**Important Notes:** 
 
-> Everytime you train the bias model please read the reports carefully to understand what is expected of the model and how you can correct if the bias model is inaccurate. 
+> Every time you train the bias model please read the reports carefully to understand what is expected of the model and how you can correct if the bias model is inaccurate. 
 
-> The three most important things that you want to see in the bias model are (1) bias model learns the expected bias motif (2) bias model does not learn any Transcription Factor motifs. If this condition is not met the bias model will regress out TF activity in addition to enzyme bias activity from accessibility profiles and (3) the bias model trained in non-peaks has similar GC bias as peaks. If this condition is not met the bias model transfer fails when used in peaks.
+> The three most important factors to consider while training a bias model are (1) it learns the expected bias motif (2) it does not learn any Transcription Factor motifs. If this condition is not met the bias model will regress out TF activity in addition to bias activity from accessibility profiles and (3) the bias model trained in non-peaks has similar GC bias as peaks. If this condition is not met the bias model transfer fails when used in peaks.
 
 >The bias threshold factor is a single hyperparameter that will help you control all the above three factors. For starters we recommend using 0.5 for "ATAC" assay type and 0.8 for "DNASE" assay type. To understand in detail how to tune this hyperparameter refer to [FAQ](https://github.com/kundajelab/chrombpnet/wiki/FAQ) or Input Format section below. 
 
+For general usage of this command you can run `chrombpnet bias pipeline -h` or refer to the documentation below. This command is intended to train and do quality checks on the bias model. You also have the option of performing the entire pipeline in two individual commands `chrombpnet train` and `chrombpnet qc`. 
+ 
 
 ### Usage 
 
@@ -60,8 +58,8 @@ required arguments:
   -fl CHR_FOLD_PATH, --chr-fold-path CHR_FOLD_PATH
                         Fold information - dictionary with test,valid and train keys and values with corresponding chromosomes
   -b BIAS_THRESHOLD_FACTOR, --bias-threshold-factor BIAS_THRESHOLD_FACTOR
-                        A threshold is applied on maximum count of non-peak region for training bias model, which is set as this threshold x min(count over peak
-                        regions). Recommended start value 0.5 for ATAC and 0.8 for DNase.
+                        A threshold is applied on maximum count of non-peak region for training bias model, which is set as this threshold x 
+                        min(count over peakregions). Recommended start value 0.5 for ATAC and 0.8 for DNase.
 
 optional arguments:
   -oth OUTLIER_THRESHOLD, --outlier-threshold OUTLIER_THRESHOLD
@@ -101,13 +99,13 @@ optional arguments:
                         batch size to use for model training
 ```
 
-- Only one of `-ibam`, `-ifrag` and `itag` can be used as arguments. Example files for supported types are provided here for reference - f(https://mitra.stanford.edu/kundaje/oak/akundaje/anusri/chrombpnet_data/input_files/ENCSR868FGK_merged.bam), [fragment](https://mitra.stanford.edu/kundaje/oak/akundaje/anusri/chrombpnet_data/input_files/example.fragments.tsv), [tagalign](https://mitra.stanford.edu/kundaje/oak/akundaje/anusri/chrombpnet_data/input_files/example.tagAlign) 
-- The `-b` argument or the `bias threshold factor. Defaults to 0.5 for "ATAC" assay type and 0.8 for "DNASE" assay type.
+- Only one of `-ibam`, `-ifrag` and `itag` can be used as arguments. Example files for supported types are provided here for reference - [bam](https://mitra.stanford.edu/kundaje/oak/akundaje/anusri/chrombpnet_data/input_files/ENCSR868FGK_merged.bam), [fragment](https://mitra.stanford.edu/kundaje/oak/akundaje/anusri/chrombpnet_data/input_files/example.fragments.tsv), [tagalign](https://mitra.stanford.edu/kundaje/oak/akundaje/anusri/chrombpnet_data/input_files/example.tagAlign) 
+- The recommended starting value to use for the `-b` argument or the `bias threshold factor is 0.5 for "ATAC" assay type and 0.8 for "DNASE" assay type. 
 
 
 #### Output Format
 
-The ouput directory will be populated as follows -
+The output directory will be populated as follows -
 
 ```
 models\
@@ -119,18 +117,21 @@ intermediates\
 	...
 
 evaluation\
-	...
         overall_report.html
         overall_report.pdf
-	pwm_from_input.png 
+	pwm_from_input.png
+        k562_epoch_loss.png 
 	bias_metrics.json
 	bias_only_peaks.counts_pearsonr.png
 	bias_only_peaks.profile_jsd.png
+	bias_only_nonpeaks.counts_pearsonr.png
+	bias_only_nonpeaks.profile_jsd.png
+        bias_predictions.h5
 	bias_profile.pdf
 	bias_counts.pdf
 	...
 ```
-Following are some things to keep in mind when using custom datasets:
 
-- `profile_motifs.pdf` should only contain enzyme bias motifs. If you see any TF-motifs in `profile_motifs.pdf` and `counts_motifs.pdf` retrain the bias model `train_bias_model.sh` with bias threshold factor `-b` of 0.4/0.3 for ATAC and a value between 07-0.5 for DNASE.
-- In `bias_metrics.json` make sure that the counts pearsonr in peaks is less than < -0.2. Otherwise increase the bias threshold by 0.1/0.2. 
+- `overall_report.html` is an html summary of both the training and motifs learnt by the bias model. It also has guidance on quality checks to consider for the bias model. This report has reference to all the remaining images in the `evaluation/` folder.
+- `overall_report.pdf` is the pdf rendered file of the html report.
+- For a full description of the remaining files and folders refer to the [next section](https://github.com/kundajelab/chrombpnet/wiki/Output-format) on output formats. 
