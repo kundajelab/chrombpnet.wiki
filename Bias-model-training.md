@@ -1,17 +1,27 @@
-We will train a bias model on non-peak regions by running the `train_bias_model.sh` command as shown below  on the [downloaded](https://github.com/kundajelab/chrombpnet/wiki/Download-test-data) and [preprocessed](https://github.com/kundajelab/chrombpnet/wiki/Preprocessing) tutorial data.
+To achieve good bias correction, it is important to have a good and complete bias model. While bias models can be transferred across experiments done under similar settings, one might need to train a new bias model when the experiment conditions change. In this section of the tutorial we detail the command by which one can train their own bias model using again the [downloaded](https://github.com/kundajelab/chrombpnet/wiki/Download-test-data) and [preprocessed](https://github.com/kundajelab/chrombpnet/wiki/Preprocessing) tutorial data.
 
 ```
-train_bias_model.sh \
-  -i ~/data/downloads/merged.bam \
-  -t "bam" \
+chrombpnet bias pipeline \
+  -ibam ~/data/downloads/merged.bam \
   -d "ATAC" \
   -g ~/data/downloads/hg38.fa \
   -c ~/data/downloads/hg38.chrom.sizes \ 
   -p ~/data/peaks_no_blacklist.bed \
-  -n ~/data/negatives_data/negatives_with_summit.bed \
+  -n ~/data/negatives.bed \
   -f ~/data/splits/fold_0.json \
   -b 0.5 \ 
   -o ~/bias_model/ \
+  -fp k562 \
+```
+
+For general usage of this command you can run `chrombpnet bias pipeline -h` or refer to the documentation below. This command is intended to train and do quality checks on the bias model. You also have the option of performing the entire pipeline in two individual commands `chrombpnet train` and `chrombpnet qc`. 
+
+The command above outputs quality check report in two different formats - html and pdf. For your convenience and reference we provide links to both the outputs here - [html](file:///Users/anusripampari/Desktop/evaluation/k562_overall_report.html) and [pdf](https://storage.googleapis.com/chrombpnet_data/bias_model/evaluation/k562_overall_report.pdf). 
+
+### Usage 
+
+```
+
 ```
 
 #### Input Format
