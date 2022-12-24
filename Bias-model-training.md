@@ -111,7 +111,9 @@ The output directory will be populated as follows -
 models\
 	bias.h5
 logs\
-	...
+	bias.log (loss per epoch)
+	bias.log.batch (loss per batch per epoch)
+	(..other hyperparameters used in training)
 	
 intermediates\
 	...
