@@ -97,6 +97,7 @@ evaluation\
 Here is a detailed description of all the files generated as a part of [bias model training](https://github.com/kundajelab/chrombpnet/wiki/Bias-model-training) 
 ```
 models\
+
 	bias.h5
                This is the bias model that trains on the observed accessibility in non peak regions.
 logs\
