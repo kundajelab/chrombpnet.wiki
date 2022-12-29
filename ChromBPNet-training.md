@@ -13,7 +13,7 @@ wget https://mitra.stanford.edu/kundaje/oak/akundaje/anusri/chrombpnet_data/inpu
 
 ## Step 2
 
-Use the pre-trained bias model to train a bias-factorized ChromBPNet model on ENCSR868FGK using the command below
+Use the pre-trained bias model to train a bias-factorized ChromBPNet model using the command below
 
 ```
 chombpnet pipeline \
@@ -137,6 +137,7 @@ auxilary\
 
 evaluation\
 	overall_report.pdf
+	overall_report.html
 	bw_shift_qc.png 
 	bias_metrics.json 
 	chrombpnet_metrics.json
@@ -145,15 +146,14 @@ evaluation\
 	chrombpnet_nobias_profile_motifs.pdf
 	chrombpnet_nobias_counts_motifs.pdf
 	chrombpnet_nobias_max_bias_response.txt
-	footprints/chrombpnet_nobias.tn5_1.footprint.png
+	chrombpnet_nobias.....footprint.png
 	...
 ```
 
 
-- `overall_report.html` is an html summary of both the training and motifs learnt by the bias model. It also has guidance on quality checks to consider for the bias model. This report has reference to all the remaining images in the `evaluation/` folder.
+- `overall_report.html` is an html summary of both the training and motifs learnt by the chrombpnet model. It also has guidance on quality checks to consider for the chrombpnet model. This report references all the images in the `evaluation/` folder.
 - `overall_report.pdf` is the pdf rendered file of the html report.
 - For a full description of the remaining files and folders refer to the [next section](https://github.com/kundajelab/chrombpnet/wiki/Output-format) on output formats. 
--  If `~/chrombpnet_model/evaluation/footprints/corrected_footprints_score.txt` has values greater than 0.003, the chrombpnet models are not fully corrected for the bias. This is possible if the bias model transfer has failed. In this case you will see `Tn5` like motifs in `~/chrombpnet_model/evaluation/profile_motifs.pdf`
 - If the bias model transfer has failed try a different bias model or train a custom bias model following the instructions in [here](https://github.com/kundajelab/chrombpnet/wiki/Bias-model-training).
 
 
