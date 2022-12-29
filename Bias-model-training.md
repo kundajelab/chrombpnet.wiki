@@ -134,6 +134,6 @@ evaluation\
 	...
 ```
 
-- `overall_report.html` is an html summary of both the training and motifs learnt by the bias model. It also has guidance on quality checks to consider for the bias model. This report has reference to all the remaining images in the `evaluation/` folder.
+- `overall_report.html` is an html summary of both the training and motifs learnt by the bias model. It also has guidance on quality checks to consider for the bias model. This report references all the remaining images in the `evaluation/` folder.
 - `overall_report.pdf` is the pdf rendered file of the html report.
 - For a full description of the remaining files and folders refer to the [next section](https://github.com/kundajelab/chrombpnet/wiki/Output-format) on output formats. 
