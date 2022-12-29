@@ -11,3 +11,7 @@ Non peak regions used in bias model training are filtered based on The  `bias_th
 
 - If `bias_threshold_factor` is set to very high you might include non-peak regions with high counts and this might lead to the bias model 
 capturing cell-type specific motifs (which is not ideal as we want to regress out only the bias motifs effect and not cell-type specific motifs effect).
+
+### (3) Why does the quality check reports involve getting controbution scores and TFModisco motifs only on subset of peaks?
+
+It is computationally expensive to run this step on all the peaks - since we are looking for a quick sanity check for our models we will subsample 30K peaks from our original peak set for interpretation and TFMOdisco. The users are encouraged to eventually run `chrombpet contribs_bw` and `chrombpnet modisco_motifs` step on all the peak regions for motif discovery.
