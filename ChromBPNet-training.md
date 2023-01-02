@@ -5,8 +5,8 @@ Lets get started with training a ChromBPNet model with a pre-trained bias model 
 We will first start by downloading a pre-trained bias model provided with this github repo [here](https://mitra.stanford.edu/kundaje/oak/akundaje/anusri/chrombpnet_data/input_files/bias_models/). 
 
 ```
-mkdir ~/bias_model
-wget https://mitra.stanford.edu/kundaje/oak/akundaje/anusri/chrombpnet_data/input_files/bias_models/ATAC/ENCSR868FGK_bias_fold_0.h5 -O ~/bias_model/ENCSR868FGK_bias_fold_0.h5
+mkdir ~/chrombpnet_tutorial/bias_model
+wget https://mitra.stanford.edu/kundaje/oak/akundaje/anusri/chrombpnet_data/input_files/bias_models/ATAC/ENCSR868FGK_bias_fold_0.h5 -O ~/chrombpnet_tutorial/bias_model/ENCSR868FGK_bias_fold_0.h5
 ```
 
 - TODO: Add notes on how to pick a bias model
@@ -17,15 +17,15 @@ Use the pre-trained bias model to train a bias-factorized ChromBPNet model using
 
 ```
 chombpnet pipeline \
-  -ibam ~/data/downloads/merged.bam \
+  -ibam ~/chrombpnet_tutorial/data/downloads/merged.bam \
   -d "ATAC" \
-  -g ~/data/downloads/hg38.fa \
-  -c ~/data/downloads/hg38.chrom.sizes \ 
-  -p ~/data/peaks_no_blacklist.bed \
-  -n ~/data/negatives.bed \
-  -f ~/data/splits/fold_0.json \
-  -b ~/bias_model/ENCSR868FGK_bias_fold_0.h5 \ 
-  -o ~/chrombpnet_model/ \
+  -g ~/chrombpnet_tutorial/data/downloads/hg38.fa \
+  -c ~/chrombpnet_tutorial/data/downloads/hg38.chrom.sizes \ 
+  -p ~/chrombpnet_tutorial/data/peaks_no_blacklist.bed \
+  -n ~/chrombpnet_tutorial/data/negatives.bed \
+  -f ~/chrombpnet_tutorial/data/splits/fold_0.json \
+  -b ~/chrombpnet_tutorial/bias_model/ENCSR868FGK_bias_fold_0.h5 \ 
+  -o ~/chrombpnet_tutorial/chrombpnet_model/ \
 ```
 The command above outputs quality check report in two different formats - html and pdf. For your convenience and reference we provide links to both the outputs here - [html](https://storage.googleapis.com/chrombpnet_data/chrombpnet_model/evaluation/k562_overall_report.html) and [pdf](https://storage.googleapis.com/chrombpnet_data/chrombpnet_model/evaluation/k562_overall_report.pdf).
 

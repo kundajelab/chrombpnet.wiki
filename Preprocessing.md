@@ -7,9 +7,9 @@ Merge isogenic replicates of experiments together to yield consolidated reads. T
 ```
 # merge and index bam files
 
-samtools merge -f ~/data/downloads/merged_unsorted.bam ~/data/downloads/rep1.bam  ~/data/downloads/rep2.bam  ~/data/downloads/rep3.bam
-samtools sort -@4 ~/data/downloads/merged_unsorted.bam -o ~/data/downloads/merged.bam
-samtools index ~/data/downloads/merged.bam
+samtools merge -f ~/chrombpnet_tutorial/data/downloads/merged_unsorted.bam ~/chrombpnet_tutorial/data/downloads/rep1.bam  ~/chrombpnet_tutorial/data/downloads/rep2.bam  ~/chrombpnet_tutorial/data/downloads/rep3.bam
+samtools sort -@4 ~/chrombpnet_tutorial/data/downloads/merged_unsorted.bam -o ~/chrombpnet_tutorial/data/downloads/merged.bam
+samtools index ~/chrombpnet_tutorial/data/downloads/merged.bam
 ```
 
 - Fragment files obtained from Chromap, Cellranger and similar tools are suitable with ChromBPNets pipeline. For single-cell analyses, you may wish to aggregate fragments by cluster instead of a sample to train cluster-specific ChromBPNet models.
@@ -38,17 +38,17 @@ wget https://www.encodeproject.org/files/ENCFF333TAT/@@download/ENCFF333TAT.bed.
 - Ensure that the peak regions do not intersect with the blacklist regions (extended by 1057 bp on both sides) by running the command below. 
 
 ```
-bedtools slop -i ~/data/downloads/blacklist.bed.gz -g ~/data/downloads/hg38.chrom.sizes -b 1057 > ~/data/downloads/temp.bed
-bedtools intersect -v -a ~/data/downloads/overlap.bed.gz -b ~/data/downloads/temp.bed  > ~/data/peaks_no_blacklist.bed
+bedtools slop -i ~/chrombpnet_tutorial/data/downloads/blacklist.bed.gz -g ~/chrombpnet_tutorial/data/downloads/hg38.chrom.sizes -b 1057 > ~/chrombpnet_tutorial/data/downloads/temp.bed
+bedtools intersect -v -a ~/chrombpnet_tutorial/data/downloads/overlap.bed.gz -b ~/chrombpnet_tutorial/data/downloads/temp.bed  > ~/chrombpnet_tutorial/data/peaks_no_blacklist.bed
 ```
 
 ## Define train, validation and test chromosome splits
 
-For ChromBPNet model training we split the dataset by chromosomes for training, validation and testing. Run the commands below to generate  the  `json` formatted files containing the splits (`~/data/splits/fold_0.json`). We follow the standard ENCODE cross-validation folds for human chromosomes in our work. For the purpose of this tutorial we will only show you fold generation and training on the fold 0. You can find all the folds for human chromosomes here - ([fold_0](https://zenodo.org/record/7445373/files/fold_0.json?download=1), [fold_1](https://zenodo.org/record/7445373/files/fold_1.json?download=1), [fold_2](https://zenodo.org/record/7445373/files/fold_2.json?download=1), [fold_3](https://zenodo.org/record/7445373/files/fold_3.json?download=1), [fold_4](https://zenodo.org/record/7445373/files/fold_4.json?download=1)).
+For ChromBPNet model training we split the dataset by chromosomes for training, validation and testing. Run the commands below to generate  the  `json` formatted files containing the splits (`~/chrombpnet_tutorial/data/splits/fold_0.json`). We follow the standard ENCODE cross-validation folds for human chromosomes in our work. For the purpose of this tutorial we will only show you fold generation and training on the fold 0. You can find all the folds for human chromosomes here - ([fold_0](https://zenodo.org/record/7445373/files/fold_0.json?download=1), [fold_1](https://zenodo.org/record/7445373/files/fold_1.json?download=1), [fold_2](https://zenodo.org/record/7445373/files/fold_2.json?download=1), [fold_3](https://zenodo.org/record/7445373/files/fold_3.json?download=1), [fold_4](https://zenodo.org/record/7445373/files/fold_4.json?download=1)).
 
 ```
-mkdir ~/data/splits
-chrombpnet prep splits -c ~/data/downloads/hg38.chrom.sizes -tcr chr1 chr3 chr6 -vcr chr8 chr20 -op ~/data/splits/fold_0
+mkdir ~/chrombpnet_tutorial/data/splits
+chrombpnet prep splits -c ~/chrombpnet_tutorial/data/downloads/hg38.chrom.sizes -tcr chr1 chr3 chr6 -vcr chr8 chr20 -op ~/chrombpnet_tutorial/data/splits/fold_0
 ```
 
 For general usage of this command you can run `chrombpnet prep splits -h` or refer to the documentation below. Make sure that you only have chromosomes of interest (i.e chromosomes you want to include for training, validation and testing) in the `-c CHROM_SIZES` file.
@@ -83,10 +83,10 @@ required arguments:
 
 ## Generate non-peaks (background regions)
 
-Here we will generate non-peak background regions (`~/data/negatives.bed`) that GC-match with the peak regions. We will use these regions in [ChromBPNet model training](https://github.com/kundajelab/chrombpnet/wiki/ChromBPNet-training), [bias model training](https://github.com/kundajelab/chrombpnet/wiki/Bias-model-training) and as background regions to get [marginal footprints](https://github.com/kundajelab/chrombpnet/wiki/Marginal-footprinting) in the upcoming sections of this tutorial. 
+Here we will generate non-peak background regions (`~/chrombpnet_tutorial/data/negatives.bed`) that GC-match with the peak regions. We will use these regions in [ChromBPNet model training](https://github.com/kundajelab/chrombpnet/wiki/ChromBPNet-training), [bias model training](https://github.com/kundajelab/chrombpnet/wiki/Bias-model-training) and as background regions to get [marginal footprints](https://github.com/kundajelab/chrombpnet/wiki/Marginal-footprinting) in the upcoming sections of this tutorial. 
 
 ```
-chrombpnet prep nonpeaks -g ~/data/downloads/hg38.fa -p ~/data/peaks_no_blacklist.bed -c  ~/data/downloads/hg38.chrom.sizes -fl ~/data/splits/fold_0.json -br ~/data/downloads/blacklist.bed.gz -o ~/data/negatives
+chrombpnet prep nonpeaks -g ~/chrombpnet_tutorial/data/downloads/hg38.fa -p ~/chrombpnet_tutorial/data/peaks_no_blacklist.bed -c  ~/chrombpnet_tutorial/data/downloads/hg38.chrom.sizes -fl ~/chrombpnet_tutorial/data/splits/fold_0.json -br ~/chrombpnet_tutorial/data/downloads/blacklist.bed.gz -o ~/chrombpnet_tutorial/data/negatives
 ```
 
 For general usage of this command you can run `chrombpnet prep nonpeaks -h` or refer to the documentation below. 

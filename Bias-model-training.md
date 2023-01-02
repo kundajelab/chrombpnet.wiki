@@ -2,15 +2,15 @@ To achieve good bias correction it is important to have a good and complete bias
 
 ```
 chrombpnet bias pipeline \
-  -ibam ~/data/downloads/merged.bam \
+  -ibam ~/chrombpnet_tutorial/data/downloads/merged.bam \
   -d "ATAC" \
-  -g ~/data/downloads/hg38.fa \
-  -c ~/data/downloads/hg38.chrom.sizes \ 
-  -p ~/data/peaks_no_blacklist.bed \
-  -n ~/data/negatives.bed \
-  -f ~/data/splits/fold_0.json \
+  -g ~/chrombpnet_tutorial/data/downloads/hg38.fa \
+  -c ~/chrombpnet_tutorial/data/downloads/hg38.chrom.sizes \ 
+  -p ~/chrombpnet_tutorial/data/peaks_no_blacklist.bed \
+  -n ~/chrombpnet_tutorial/data/negatives.bed \
+  -f ~/chrombpnet_tutorial/data/splits/fold_0.json \
   -b 0.5 \ 
-  -o ~/bias_model/ \
+  -o ~/chrombpnet_tutorial/bias_model/ \
   -fp k562 \
 ```
 
