@@ -16,7 +16,7 @@ wget https://mitra.stanford.edu/kundaje/oak/akundaje/anusri/chrombpnet_data/inpu
 Use the pre-trained bias model to train a bias-factorized ChromBPNet model using the command below
 
 ```
-chombpnet pipeline \
+chrombpnet pipeline \
   -ibam ~/chrombpnet_tutorial/data/downloads/merged.bam \
   -d "ATAC" \
   -g ~/chrombpnet_tutorial/data/downloads/hg38.fa \
