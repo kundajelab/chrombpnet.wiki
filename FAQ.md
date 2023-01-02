@@ -15,3 +15,33 @@ In choosing a value for `bias_threshold_factor` we recommend starting from 0.5 f
 ### (3) Why does the quality check reports involve getting contribution scores and TFModisco motifs only on subset of peaks?
 
 It is computationally expensive to run these steps on all the peaks. Since we are looking for a quick sanity check for our models we will subsample 30K peaks from our original peak set for interpretation and TFMOdisco. The users are encouraged to eventually run `chrombpet contribs_bw` and `chrombpnet modisco_motifs` step on all the peak regions for interpretation and motif discovery.
+
+
+### (4) How can I run ChromBPNet on Stanford sherlock cluster? 
+
+[Sherlock](https://www.sherlock.stanford.edu/) does not support docker, but it does support [singularity](https://www.sherlock.stanford.edu/docs/software/using/singularity/). Singularity is installed by default on all sherlock nodes.
+To run chrombpnet on sherlock: 
+
+1) Make sure you are on a gpu node. The command below will start an interactive node session that will remain active for a day. For more information see documentation on [interactive nodes](https://www.sherlock.stanford.edu/docs/user-guide/running-jobs/#compute-nodes) and [srun](https://slurm.schedmd.com/srun.html). For doing scalable runs on sherlock we recommend using [sbatch](https://www.sherlock.stanford.edu/docs/user-guide/running-jobs/#batch-jobs) over srun.
+```
+srun -p gpu -c 4 --gres gpu:1 --time 1-0 --pty bash
+```
+
+2) Use the `singularity exec` command, binding your data directory to a directory within the singularity container. An example of exec `chrombpnet pipeline` for the [tutorial example](https://github.com/kundajelab/chrombpnet/wiki/ChromBPNet-training) is provided below: 
+
+```
+# we will mount all the required files in our current directory (`~/chrombpnet_tutorial/`), which contains the data and output folders from tutorial, to the `/mnt` directory on the singularity container and run chrombpnet pipeline by using the command below.
+
+singularity  exec --nv -e --no-mount hostfs --bind ~/chrombpnet_tutorial/:/mnt docker://kundajelab/chrombpnet:latest combpnet pipeline -ibam /mnt/data/downloads/merged.bam -d ATAC -g /mnt/data/downloads/hg38.fa -c /mnt/data/downloads/hg38.chrom.sizes -p /mnt/data/peaks_no_blacklist.bed -n /mnt/data/negatives.bed -f /mnt/data/splits/fold_0.json -b /mnt/bias_model/ENCSR868FGK_bias_fold_0.h5 -o /mnt/chrombpnet_model/
+```
+
+Note that the flags used with singularity exec are important. This is what each flag means: 
+
+* `--nv` --> run on a GPU 
+
+
+* `-e` --> clean environment before running the container 
+
+* `--no-mount hostfs` --> do not mount the host filesystem in the singularity container. This avoids conflicting installations of python, and overwriting directories in the singularity image (i.e. avoids mounting `/scratch` on sherlock to `/scratch` in the singularity container, which we don't want as that is where the chrombpnet source files live in the container) 
+
+* `--bind` --> binds paths on the host machine to paths in the container. The syntax is path1_on_host:path1_on_container,path2_on_host:path2_on_container,pathN_on_host:pathN_on_container. 
