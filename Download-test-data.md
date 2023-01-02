@@ -1,7 +1,7 @@
 
 ## Step 1
 
-We will start by creating a directory (`~/data/downloads`) to store downloaded data. 
+We will start by creating a directory (`~/chrombpnet_tutorial/data/downloads`) to store downloaded data. 
 
 ```
 mkdir -p ~/chrombpnet_tutorial/data
