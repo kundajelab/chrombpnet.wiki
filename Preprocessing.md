@@ -46,9 +46,15 @@ bedtools intersect -v -a ~/chrombpnet_tutorial/data/downloads/overlap.bed.gz -b 
 
 For ChromBPNet model training we split the dataset by chromosomes for training, validation and testing. Run the commands below to generate  the  `json` formatted files containing the splits (`~/chrombpnet_tutorial/data/splits/fold_0.json`). We follow the standard ENCODE cross-validation folds for human chromosomes in our work. For the purpose of this tutorial we will only show you fold generation and training on the fold 0. You can find all the folds for human chromosomes here - ([fold_0](https://zenodo.org/record/7445373/files/fold_0.json?download=1), [fold_1](https://zenodo.org/record/7445373/files/fold_1.json?download=1), [fold_2](https://zenodo.org/record/7445373/files/fold_2.json?download=1), [fold_3](https://zenodo.org/record/7445373/files/fold_3.json?download=1), [fold_4](https://zenodo.org/record/7445373/files/fold_4.json?download=1)).
 
+>**Note:** 
+> To create the folds we want specify only the  training, validation and testing chromosomes. For the human chromosomes we use chr1 to chr22, chrX and chrY and filter the remaining.
+```
+head -n 24  ~/chrombpnet_tutorial/data/downloads/hg38.chrom.sizes >  ~/chrombpnet_tutorial/data/downloads/hg38.chrom.subset.sizes
+```
+
 ```
 mkdir ~/chrombpnet_tutorial/data/splits
-chrombpnet prep splits -c ~/chrombpnet_tutorial/data/downloads/hg38.chrom.sizes -tcr chr1 chr3 chr6 -vcr chr8 chr20 -op ~/chrombpnet_tutorial/data/splits/fold_0
+chrombpnet prep splits -c ~/chrombpnet_tutorial/data/downloads/hg38.chrom.subset.sizes -tcr chr1 chr3 chr6 -vcr chr8 chr20 -op ~/chrombpnet_tutorial/data/splits/fold_0
 ```
 
 For general usage of this command you can run `chrombpnet prep splits -h` or refer to the documentation below. Make sure that you only have chromosomes of interest (i.e chromosomes you want to include for training, validation and testing) in the `-c CHROM_SIZES` file.
