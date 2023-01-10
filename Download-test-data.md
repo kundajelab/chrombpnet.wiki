@@ -16,8 +16,8 @@ Download hg38 human reference genome data - fasta file, chromosome sizes file an
 wget https://www.encodeproject.org/files/GRCh38_no_alt_analysis_set_GCA_000001405.15/@@download/GRCh38_no_alt_analysis_set_GCA_000001405.15.fasta.gz -O ~/chrombpnet_tutorial/data/downloads/hg38.fa.gz
 yes n | gunzip ~/chrombpnet_tutorial/data/downloads/hg38.fa.gz
 
-# download reference chromosome sizes (filter the file to only have chromosomes of interest used in training, testing and validation)
-wget https://www.encodeproject.org/files/GRCh38_EBV.chrom.sizes/@@download/GRCh38_EBV.chrom.sizes.tsv -O - | head -n 24 > ~/chrombpnet_tutorial/data/downloads/hg38.chrom.sizes
+# download reference chromosome sizes 
+wget https://www.encodeproject.org/files/GRCh38_EBV.chrom.sizes/@@download/GRCh38_EBV.chrom.sizes.tsv -O ~/chrombpnet_tutorial/data/downloads/hg38.chrom.sizes
 
 # download reference blacklist regions 
 wget https://www.encodeproject.org/files/ENCFF356LFX/@@download/ENCFF356LFX.bed.gz -O ~/chrombpnet_tutorial/data/downloads/blacklist.bed.gz
