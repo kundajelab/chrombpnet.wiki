@@ -89,10 +89,10 @@ required arguments:
 
 ## Generate non-peaks (background regions)
 
-Here we will generate non-peak background regions (`~/chrombpnet_tutorial/data/negatives.bed`) that GC-match with the peak regions. We will use these regions in [ChromBPNet model training](https://github.com/kundajelab/chrombpnet/wiki/ChromBPNet-training), [bias model training](https://github.com/kundajelab/chrombpnet/wiki/Bias-model-training) and as background regions to get [marginal footprints](https://github.com/kundajelab/chrombpnet/wiki/Marginal-footprinting) in the upcoming sections of this tutorial. 
+Here we will generate non-peak background regions (`~/chrombpnet_tutorial/data/output_negatives.bed`) that GC-match with the peak regions. We will use these regions in [ChromBPNet model training](https://github.com/kundajelab/chrombpnet/wiki/ChromBPNet-training), [bias model training](https://github.com/kundajelab/chrombpnet/wiki/Bias-model-training) and as background regions to get [marginal footprints](https://github.com/kundajelab/chrombpnet/wiki/Marginal-footprinting) in the upcoming sections of this tutorial. 
 
 ```
-chrombpnet prep nonpeaks -g ~/chrombpnet_tutorial/data/downloads/hg38.fa -p ~/chrombpnet_tutorial/data/peaks_no_blacklist.bed -c  ~/chrombpnet_tutorial/data/downloads/hg38.chrom.sizes -fl ~/chrombpnet_tutorial/data/splits/fold_0.json -br ~/chrombpnet_tutorial/data/downloads/blacklist.bed.gz -o ~/chrombpnet_tutorial/data/negatives
+chrombpnet prep nonpeaks -g ~/chrombpnet_tutorial/data/downloads/hg38.fa -p ~/chrombpnet_tutorial/data/peaks_no_blacklist.bed -c  ~/chrombpnet_tutorial/data/downloads/hg38.chrom.sizes -fl ~/chrombpnet_tutorial/data/splits/fold_0.json -br ~/chrombpnet_tutorial/data/downloads/blacklist.bed.gz -o ~/chrombpnet_tutorial/data/output
 ```
 
 For general usage of this command you can run `chrombpnet prep nonpeaks -h` or refer to the documentation below. 
@@ -136,7 +136,7 @@ optional arguments:
 
 ### Output Format
 
-- `output_prefix`.bed: A file with generated non-peaks in bed format with 10 columns. Contains non-peak regions that maintain `neg_to_pos_ratio_train` with the number of regions in `peaks` in train, valid chromosomes and 1:1 ratio with the number of regions in `peaks` in test chromosomes.
+- `output_prefix`_negatives.bed: A file with generated non-peaks in bed format with 10 columns. Contains non-peak regions that maintain `neg_to_pos_ratio_train` with the number of regions in `peaks` in train, valid chromosomes and 1:1 ratio with the number of regions in `peaks` in test chromosomes.
 - `output_prefix`_auxiliary: A directory containing intermediate files generated as a part of this script. Will be removed in future releases if considered redundant. 
 
 
