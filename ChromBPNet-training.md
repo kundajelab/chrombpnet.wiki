@@ -17,15 +17,15 @@ Use the pre-trained bias model to train a bias-factorized ChromBPNet model using
 
 ```
 chrombpnet pipeline \
-  -ibam ~/chrombpnet_tutorial/data/downloads/merged.bam \
-  -d "ATAC" \
-  -g ~/chrombpnet_tutorial/data/downloads/hg38.fa \
-  -c ~/chrombpnet_tutorial/data/downloads/hg38.chrom.sizes \ 
-  -p ~/chrombpnet_tutorial/data/peaks_no_blacklist.bed \
-  -n ~/chrombpnet_tutorial/data/negatives.bed \
-  -f ~/chrombpnet_tutorial/data/splits/fold_0.json \
-  -b ~/chrombpnet_tutorial/bias_model/ENCSR868FGK_bias_fold_0.h5 \ 
-  -o ~/chrombpnet_tutorial/chrombpnet_model/ \
+        -ibam ~/chrombpnet_tutorial/data/downloads/merged.bam \
+        -d "ATAC" \
+        -g ~/chrombpnet_tutorial/data/downloads/hg38.fa \
+        -c ~/chrombpnet_tutorial/data/downloads/hg38.chrom.sizes \
+        -p ~/chrombpnet_tutorial/data/peaks_no_blacklist.bed \
+        -n ~/chrombpnet_tutorial/data/negatives.bed \
+        -fl ~/chrombpnet_tutorial/data/splits/fold_0.json \
+        -b ~/chrombpnet_tutorial/bias_model/ENCSR868FGK_bias_fold_0.h5 \
+        -o ~/chrombpnet_tutorial/chrombpnet_model/
 ```
 The command above outputs quality check report in two different formats - html and pdf. For your convenience and reference we provide links to both the outputs here - [html](https://storage.googleapis.com/chrombpnet_data/chrombpnet_model/evaluation/k562_overall_report.html) and [pdf](https://storage.googleapis.com/chrombpnet_data/chrombpnet_model/evaluation/k562_overall_report.pdf).
 
