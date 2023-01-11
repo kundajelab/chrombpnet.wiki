@@ -6,7 +6,7 @@ We will first start by downloading a pre-trained bias model provided with this g
 
 ```
 mkdir ~/chrombpnet_tutorial/bias_model
-wget https://storage.googleapis.com/chrombpnet_data/input_files/bias%20models/ATAC/ENCSR868FGK_bias_fold_0.h5 -O ~/chrombpnet_tutorial/bias_model/ENCSR868FGK_bias_fold_0.h5
+wget https://storage.googleapis.com/chrombpnet_data/input_files/bias_models/ATAC/ENCSR868FGK_bias_fold_0.h5 -O ~/chrombpnet_tutorial/bias_model/ENCSR868FGK_bias_fold_0.h5
 ```
 
 - TODO: Add notes on how to pick a bias model
