@@ -8,7 +8,7 @@ chrombpnet bias pipeline \
   -c ~/chrombpnet_tutorial/data/downloads/hg38.chrom.sizes \ 
   -p ~/chrombpnet_tutorial/data/peaks_no_blacklist.bed \
   -n ~/chrombpnet_tutorial/data/negatives.bed \
-  -f ~/chrombpnet_tutorial/data/splits/fold_0.json \
+  -fl ~/chrombpnet_tutorial/data/splits/fold_0.json \
   -b 0.5 \ 
   -o ~/chrombpnet_tutorial/bias_model/ \
   -fp k562 \
