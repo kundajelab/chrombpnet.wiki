@@ -2,16 +2,16 @@ To achieve good bias correction it is important to have a good and complete bias
 
 ```
 chrombpnet bias pipeline \
-  -ibam ~/chrombpnet_tutorial/data/downloads/merged.bam \
-  -d "ATAC" \
-  -g ~/chrombpnet_tutorial/data/downloads/hg38.fa \
-  -c ~/chrombpnet_tutorial/data/downloads/hg38.chrom.sizes \ 
-  -p ~/chrombpnet_tutorial/data/peaks_no_blacklist.bed \
-  -n ~/chrombpnet_tutorial/data/output_negatives.bed \
-  -fl ~/chrombpnet_tutorial/data/splits/fold_0.json \
-  -b 0.5 \ 
-  -o ~/chrombpnet_tutorial/bias_model/ \
-  -fp k562 \
+        -ibam ~/chrombpnet_tutorial/data/downloads/merged.bam \
+        -d "ATAC" \
+        -g ~/chrombpnet_tutorial/data/downloads/hg38.fa \
+        -c ~/chrombpnet_tutorial/data/downloads/hg38.chrom.sizes \
+        -p ~/chrombpnet_tutorial/data/peaks_no_blacklist.bed \
+        -n ~/chrombpnet_tutorial/data/output_negatives.bed \
+        -fl ~/chrombpnet_tutorial/data/splits/fold_0.json \
+        -b 0.5 \
+        -o ~/chrombpnet_tutorial/bias_model/ \
+        -fp k562 \
 ```
 
 The command above outputs quality check report in two different formats - html and pdf. For your convenience and reference we provide links to both the outputs here - [html](https://storage.googleapis.com/chrombpnet_data/bias_model/evaluation/k562_overall_report.html) and [pdf](https://storage.googleapis.com/chrombpnet_data/bias_model/evaluation/k562_overall_report.pdf). 
