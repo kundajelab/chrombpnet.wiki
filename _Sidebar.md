@@ -15,5 +15,6 @@
 * [Upcoming Tools Overview](https://github.com/kundajelab/chrombpnet/wiki/Upcoming-Tools-overview)
   * [Custom sequence prediction](https://github.com/kundajelab/chrombpnet/wiki/Custom-sequence-prediction)
   * [Custom sequence contributions](https://github.com/kundajelab/chrombpnet/wiki/Custom-sequence-contributions)
+  * [Motif hit calls](https://github.com/kundajelab/chrombpnet/wiki/Motif-hit-calls)
 * [FAQ](https://github.com/kundajelab/chrombpnet/wiki/FAQ)
 
