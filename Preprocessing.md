@@ -14,12 +14,12 @@ samtools index ~/chrombpnet_tutorial/data/downloads/merged.bam
 
 - Fragment files obtained from Chromap, Cellranger and similar tools are suitable with ChromBPNets pipeline. For single-cell analyses, you may wish to aggregate fragments by cluster instead of a sample to train cluster-specific ChromBPNet models.
 - TagAlign files are also suitable with ChromBPNets pipeline.
-- To run training with the ChromBPNet pipelines you do not have to worry about pre-shifting the fragments, bams or tagAligns. The training tools are currently programmed to find the shift in your files (for ATAC and DNase) and correcting them to the appropriate shift. 
+- When using the ChromBPNet pipelines to train models, you do not need to worry about pre-shifting the fragments, bams or tagAligns. The training tools are designed to automatically detect and correct any shifts in the files, specifically for ATAC and DNase, so you can run training without any additional shifting.
 
 ## Filtering
 
-- Filter the input files for quality metrics  and remove duplicates appropriately. When considering paired-end data, duplicates can be marked correctly because we have paired-end reads and hence we can remove them. This is not possible when considering single-end reads and hence we do not recommend removing duplicates for single-end data (here if we attempt to do this we might be throwing away actual signal information)
-- The input files downloaded for [ENCSR868FGK](https://github.com/kundajelab/chrombpnet/wiki/Download-test-data) ATAC-seq paired-end data in the tutorial were appropriately filtered and duplicated using the [ENCODE ATAC-seq protocol](https://github.com/ENCODE-DCC/atac-seq-pipeline), so do nothing for the tutorial.
+- Filter the input files for quality metrics  and remove duplicates appropriately. When working with paired-end data, duplicates can be easily identified and removed because we have paired-end reads. However, when working with single-end reads, it is not possible to accurately identify duplicates, so it is not recommended to remove duplicates for single-end data as it might result in throwing away actual signal information.
+- The input files [ENCSR868FGK](https://github.com/kundajelab/chrombpnet/wiki/Download-test-data) for ATAC-seq paired-end data used in the tutorial have already been appropriately filtered and duplicates have been handled using the ENCODE ATAC-seq protocol, so no further action is required for the tutorial. Therefore, you don't have to do anything with the input files for the purpose of this tutorial.
 - If you are downloading the data from [ENCODE portal](https://www.encodeproject.org/), download the filtered bams for paired-end data and  unfiltered bams for single-end data. For filtered bams no further filtering or de-duplication is required. For the unfiltered bams filter for quality metrics using (`samtools view -b -@50 -F780 -q30`).
  
 ## Peak-calling
@@ -44,10 +44,10 @@ bedtools intersect -v -a ~/chrombpnet_tutorial/data/downloads/overlap.bed.gz -b 
 
 ## Define train, validation and test chromosome splits
 
-For ChromBPNet model training we split the dataset by chromosomes for training, validation and testing. Run the commands below to generate  the  `json` formatted files containing the splits (`~/chrombpnet_tutorial/data/splits/fold_0.json`). We follow the standard ENCODE cross-validation folds for human chromosomes in our work. For the purpose of this tutorial we will only show you fold generation and training on the fold 0. You can find all the folds for human chromosomes here - ([fold_0](https://zenodo.org/record/7445373/files/fold_0.json?download=1), [fold_1](https://zenodo.org/record/7445373/files/fold_1.json?download=1), [fold_2](https://zenodo.org/record/7445373/files/fold_2.json?download=1), [fold_3](https://zenodo.org/record/7445373/files/fold_3.json?download=1), [fold_4](https://zenodo.org/record/7445373/files/fold_4.json?download=1)).
+To train ChromBPNet models, we divide the dataset into three groups by chromosomes: training, validation, and testing. We use standard ENCODE cross-validation folds for human chromosomes in our work. This tutorial demonstrates how to generate the json file for fold 0 (`~/chrombpnet_tutorial/data/splits/fold_0.json`) and train the model on that fold. The remaining folds for human chromosomes can be found here - ([fold_0](https://zenodo.org/record/7445373/files/fold_0.json?download=1), [fold_1](https://zenodo.org/record/7445373/files/fold_1.json?download=1), [fold_2](https://zenodo.org/record/7445373/files/fold_2.json?download=1), [fold_3](https://zenodo.org/record/7445373/files/fold_3.json?download=1), [fold_4](https://zenodo.org/record/7445373/files/fold_4.json?download=1)).
 
 >**Note:** 
-> To create the folds we want specify only the  training, validation and testing chromosomes. For the human chromosomes we use chr1 to chr22, chrX and chrY and filter the remaining.
+> To create the folds we want to specify only the  training, validation and testing chromosomes. For the human chromosomes we use chr1 to chr22, chrX and chrY and filter the remaining.
 ```
 head -n 24  ~/chrombpnet_tutorial/data/downloads/hg38.chrom.sizes >  ~/chrombpnet_tutorial/data/downloads/hg38.chrom.subset.sizes
 ```
@@ -82,7 +82,7 @@ required arguments:
 
 ### Output Format
 
-- `output_prefix`.json: The scripts outputs a json file with the prefix `output_prefix`. 
+- `output_prefix`.json: The script outputs a json file with the prefix `output_prefix`. 
 
 >**Note:** 
 >Note that prefix can include a directory path and prefix for the output file. Make sure that the directory in output_prefix exists.
@@ -136,7 +136,7 @@ optional arguments:
 
 ### Output Format
 
-- `output_prefix`_negatives.bed: A file with generated non-peaks in bed format with 10 columns. Contains non-peak regions that maintain `neg_to_pos_ratio_train` with the number of regions in `peaks` in train, valid chromosomes and 1:1 ratio with the number of regions in `peaks` in test chromosomes.
+- `output_prefix`_negatives.bed: A bed format file with 10 columns that contains non-peak regions. These regions are selected to have a neg_to_pos_ratio_train ratio with the number of regions in peaks in the training and validation chromosomes and a 1:1 ratio with the number of regions in peaks in the test chromosomes.
 - `output_prefix`_auxiliary: A directory containing intermediate files generated as a part of this script. Will be removed in future releases if considered redundant. 
 
 
