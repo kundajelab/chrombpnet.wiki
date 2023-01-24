@@ -1,4 +1,4 @@
-In this section, we will provide a step-by-step guide on how to train and evaluate ChromBPNet models using the K562 bulk ATAC-seq data [(ENCSR868FGK)](https://www.encodeproject.org/experiments/ENCSR868FGK). This guide will include all the necessary steps and commands to successfully train and evaluate a ChromBPNet model.
+In this section, we will provide a step-by-step guide on how to train and evaluate ChromBPNet models using the K562 bulk ATAC-seq data [(ENCSR868FGK)](https://www.encodeproject.org/experiments/ENCSR868FGK). 
 
  * [Download test data](https://github.com/kundajelab/chrombpnet/wiki/Download-test-data)
  * [Preprocessing](https://github.com/kundajelab/chrombpnet/wiki/Preprocessing)
