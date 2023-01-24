@@ -1,4 +1,4 @@
-Here we provide a step-by-step guide to training and evaluating ChromBPNet models using the K562 bulk ATAC-seq data [(ENCSR868FGK)](https://www.encodeproject.org/experiments/ENCSR868FGK). 
+In this section, we will provide a step-by-step guide on how to train and evaluate ChromBPNet models using the K562 bulk ATAC-seq data [(ENCSR868FGK)](https://www.encodeproject.org/experiments/ENCSR868FGK). This guide will include all the necessary steps and commands to successfully train and evaluate a ChromBPNet model.
 
  * [Download test data](https://github.com/kundajelab/chrombpnet/wiki/Download-test-data)
  * [Preprocessing](https://github.com/kundajelab/chrombpnet/wiki/Preprocessing)
@@ -7,7 +7,7 @@ Here we provide a step-by-step guide to training and evaluating ChromBPNet model
  * [Output format](https://github.com/kundajelab/chrombpnet/wiki/Output-format)
 
 
-For a summary of all the command line tools available with this repo do `chrombpnet -h` 
+To view a summary of all the command line tools available with the ChromBPNet repository, simply run the command `chrombpnet -h` in the terminal. This will display a list of all the available command line options and their functions.
 
 ```
 usage: chrombpnet [-h] {pipeline,train,qc,bias,prep,pred_bw,contribs_bw,modisco_motifs,footprints,snp_score} ...
