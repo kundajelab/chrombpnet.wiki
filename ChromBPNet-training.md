@@ -155,5 +155,6 @@ evaluation\
 - `overall_report.pdf` is the pdf rendered file of the html report.
 - For a full description of the remaining files and folders refer to the [next section](https://github.com/kundajelab/chrombpnet/wiki/Output-format) on output formats. 
 - If the bias model transfer has failed try a different bias model or train a custom bias model following the instructions in [here](https://github.com/kundajelab/chrombpnet/wiki/Bias-model-training).
+- The motif list in `overall_report.pdf` and `overall_report.html` is not representative of the motif list on all the peaks. This motif list is obtained from a random subset of peaks (30,000) for bias quick quality check. In order to get the representative motif summary from TF-Modisco on all enhancers please fetch [contribution scores](https://github.com/kundajelab/chrombpnet/wiki/Generate-contribution-score-bigwigs) on all peaks and utilize [TFModisco lite](https://github.com/kundajelab/chrombpnet/wiki/Denovo-motif-discovery) with `-n` set to 1 million. 
 
 
