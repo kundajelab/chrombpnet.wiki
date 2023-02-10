@@ -27,7 +27,7 @@ required arguments:
 
 optional arguments:
   -pc {counts,profile} [{counts,profile} ...], --profile-or-counts {counts,profile} [{counts,profile} ...]
-                        use either counts or profile or both for running shap
+                        use either counts or profile or both for running shap (defaults to running both)
   -os OUTPUT_PREFIX_STATS, --output-prefix-stats OUTPUT_PREFIX_STATS
                         Output stats on bigwig
   -t TQDM, --tqdm TQDM  Use tqdm. If yes then you need to have it installed.
