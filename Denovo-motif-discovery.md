@@ -7,6 +7,8 @@ chrombpnet modisco_motifs [-h] -i H5PY -n MAX_SEQLETS -op OUTPUT_PREFIX [-l N_LE
 
 ```
 
+To get a representative summary of all the TF-motifs learnt by the model, we recommend running tfmodisco-lite on contribution scores from all the peaks and with the `-n` argument set to 1000000 (1 million). By setting `-n` to 1 million you are increasing representative power of modisco-lite (please not that this will also increase the computation time) 
+
 ### Input Format
 
 
@@ -31,9 +33,10 @@ optional arguments:
 >**Note:** 
 >Note that prefix can include a directory path and prefix for the output file. Make sure that the directory in output_prefix exists.
 
+
 The output from the command will include the following:
 
-- `output_prefix`_modisco.h5": A TF-Modisco lite object (for more information read - [tfmodisco-lite](https://github.com/jmschrei/tfmodisco-lite/))
+- `output_prefix`_modisco.h5: A TF-Modisco lite object (for more information read - [tfmodisco-lite](https://github.com/jmschrei/tfmodisco-lite/))
 - `output_prefix`_reports: A directory containing the following objects
    - `motifs.pdf`: An pdf link to view the modisco report. This report will contain the CWM representations of the motifs consolidated from the contribution scores along with the three closes matching hits from TOMTOM. 
    - `motifs.html`: An html link to view the modisco report. This report will contain the CWM representations of the motifs consolidated from the contribution scores along with the three closes matching hits from TOMTOM. 
