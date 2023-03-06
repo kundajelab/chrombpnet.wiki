@@ -7,7 +7,7 @@ chrombpnet modisco_motifs [-h] -i H5PY -n MAX_SEQLETS -op OUTPUT_PREFIX [-l N_LE
 
 ```
 
-To get a representative summary of all the TF-motifs learnt by the model, we recommend running tfmodisco-lite on contribution scores from all the peaks and with the `-n` argument set to 1000000 (1 million). By setting `-n` to 1 million you are increasing representative power of modisco-lite (please not that this will also increase the computation time) 
+To get a representative summary of all the TF-motifs learnt by the model, we recommend running tfmodisco-lite on contribution scores from all the peaks and with the `-n` argument set to 1000000 (1 million). By setting `-n` to 1 million you are increasing representative power of modisco-lite (please note that this will also increase the computation time) 
 
 ### Input Format
 
