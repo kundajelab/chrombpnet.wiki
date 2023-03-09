@@ -18,6 +18,7 @@ samtools index ~/chrombpnet_tutorial/data/downloads/merged.bam
 
 ## Filtering
 
+- If your bams are of mixed types (i.e includes both paired-end and single-end replicates) do filtering before the above step (merging). 
 - Filter the input files for quality metrics  and remove duplicates appropriately. When working with paired-end data, duplicates can be easily identified and removed because we have paired-end reads. However, when working with single-end reads, it is not possible to accurately identify duplicates, so it is not recommended to remove duplicates for single-end data as it might result in throwing away actual signal information.
 - The input files [ENCSR868FGK](https://github.com/kundajelab/chrombpnet/wiki/Download-test-data) for ATAC-seq paired-end data used in the tutorial have already been appropriately filtered and duplicates have been handled using the ENCODE ATAC-seq protocol, so no further action is required for the tutorial. Therefore, you don't have to do anything with the input files for the purpose of this tutorial.
 - If you are downloading the data from [ENCODE portal](https://www.encodeproject.org/), download the filtered bams for paired-end data and  unfiltered bams for single-end data. For filtered bams no further filtering or de-duplication is required. For the unfiltered bams filter for quality metrics using (`samtools view -b -@50 -F780 -q30`).
