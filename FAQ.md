@@ -1,3 +1,7 @@
+### What CUDA packages are relevant for this repository? 
+
+This repository currently uses tensorflow 2.8.0. Documented in the [requirements.txt](https://github.com/kundajelab/chrombpnet/blob/master/requirements.txt). To find the relevant CuDNN and CUDA versions refer to the documentation [here](https://www.tensorflow.org/install/source#tested_build_configurations). For tensorflow 2.8.0 its `cudnn/8.1` and `cuda/11.2.0`. 
+ 
 ### (1) How to pick a pre-trained bias model? 
 
 Pick a pre-trained bias model that is similar in experimental setting to the current dataset. For example, if your current dataset follows a Omni ATAC-seq protocol use a bias model trained on any Omni ATAC-seq protocol dataset. If multiple Omni ATAC-seq pre-trained bias model exists pick a bias model trained on the the closest biosample or highest read depth. 
@@ -27,7 +31,9 @@ To run chrombpnet on sherlock:
 srun -p gpu -c 4 --gres gpu:1 --time 1-0 --pty bash
 ```
 
-2) Use the `singularity exec` command, binding your data directory to a directory within the singularity container. An example of exec `chrombpnet pipeline` for the [tutorial example](https://github.com/kundajelab/chrombpnet/wiki/ChromBPNet-training) is provided below: 
+2) Load appropriate cuDNN and CUDA versions when using srun and local condo setup. For example - for tensorflow 2.8.0 you will need to do `ml cudnn/8.1` and `ml cuda/11.2.0`. 
+
+3) Use the `singularity exec` command, binding your data directory to a directory within the singularity container. An example of exec `chrombpnet pipeline` for the [tutorial example](https://github.com/kundajelab/chrombpnet/wiki/ChromBPNet-training) is provided below: 
 
 ```
 # we will mount all the required files in our current directory (`~/chrombpnet_tutorial/`), which contains the data and output folders from tutorial, to the `/mnt` directory on the singularity container and run chrombpnet pipeline by using the command below.
