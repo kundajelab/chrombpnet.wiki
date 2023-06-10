@@ -32,7 +32,7 @@ optional arguments:
                         to None, ylim will be autodetermined.
 ```
 
-- The argument `-pwm_f` is a path to a TSV file containing motifs in first column (e.g. `Tn5`) and motif string (e.g. `GCACAGTACAGAGCTG`) to use for footprinting in second column. A default file is provided in the data folder for reference (https://github.com/kundajelab/chrombpnet/blob/master/data/motif_to_pwm.TF.tsv)
+- The argument `-pwm_f` is a path to a TSV file containing motifs in first column (e.g. `Tn5`) and motif string (e.g. `GCACAGTACAGAGCTG`) to use for footprinting in second column. A default file is provided in the data folder for reference (https://github.com/kundajelab/chrombpnet/blob/master/chrombpnet/data/motif_to_pwm.TF.tsv)
 
 ## Output Format
 
