@@ -1,3 +1,8 @@
+### All of the functions in the tutorial use fold_0, however, in general practice would you build multiple models across multiple folds?
+
+Yes you will need to train a model for each fold. And then average the output bigwigs (both predictions and contribution scores) across folds. You will also need to average the contribution score h5's before running TFModisco. We will eventually release a simple tool for this in future. But for now you can average the bigwigs using existing tools (e.g. `wiggletools mean`) or average the `h5s` by loading them in python.
+
+
 ### What CUDA packages are relevant for this repository? 
 
 This repository currently uses tensorflow 2.8.0. Documented in the [requirements.txt](https://github.com/kundajelab/chrombpnet/blob/master/requirements.txt). To find the relevant CuDNN and CUDA versions refer to the documentation [here](https://www.tensorflow.org/install/source#tested_build_configurations). For tensorflow 2.8.0 its `cudnn/8.1` and `cuda/11.2.0`. 
