@@ -1,3 +1,7 @@
+### How can I make prediction and contribution score bigwigs if I have a bed3 format? How can I convert it to NarrowPeak format to make it compatible with the code?
+
+(1) Merge the input bed file (2) Make overlapping windows for the merged bed file using bedtools makewindows. (window size 1000bp and overlapping by at least 250bp so step size is 750 bp) (3) Create summits centered on the center of the windows to make predictions. So 10th col will be (end-start)/2 and the remaining cols will be `.`
+
 ### All of the functions in the tutorial use fold_0, however, in general practice would you build multiple models across multiple folds?
 
 Yes you will need to train a model for each fold. And then average the output bigwigs (both predictions and contribution scores) across folds. You will also need to average the contribution score h5's before running TFModisco. We will eventually release a simple tool for this in future. But for now you can average the bigwigs using existing tools (e.g. `wiggletools mean`) or average the `h5s` by loading them in python.
