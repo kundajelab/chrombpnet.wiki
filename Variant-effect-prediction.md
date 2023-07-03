@@ -1,3 +1,5 @@
+> **Note:**
+> chrombpnet snp_score command will be deprecated in future versions, please refer to  https://github.com/kundajelab/variant-scorer for the updated tool.
 
 The following assumptions are made with this script - make changes accordingly if the assumptions dont hold.
 
