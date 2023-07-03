@@ -1,6 +1,6 @@
 ### How can I make prediction and contribution score bigwigs if I have a bed3 format? How can I convert it to NarrowPeak format to make it compatible with the code?
 
-(1) Merge the input bed file (2) Make overlapping windows for the merged bed file using bedtools makewindows. (window size 1000bp and overlapping by at least 250bp so step size is 750 bp) (3) Create summits centered on the center of the windows to make predictions. So 10th col will be (end-start)/2 and the remaining cols will be `.`
+(1) Merge the input bed file (2) Make overlapping windows for the merged bed file using bedtools makewindows. (window size 1000bp and overlapping by at least 250bp so step size is 750 bp) (3) Create summits centered at the windows to make predictions. So 10th col will be (end-start)/2 and the remaining cols will be `.`
 
 ### All of the functions in the tutorial use fold_0, however, in general practice would you build multiple models across multiple folds?
 
