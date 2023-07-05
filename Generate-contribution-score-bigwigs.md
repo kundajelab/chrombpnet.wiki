@@ -1,5 +1,5 @@
 
-ChromBPNet models have two heads - (1) profile head (to predict the shape of a profile) and (2) counts head  (to predict the total counts in a profile). Here we will provide tools to derive sequence contribution scores for either or both the heads. 
+ChromBPNet models have two heads - (1) profile head (to predict the shape of a profile) and (2) counts head  (to predict the total counts in a profile). Please use the `chrombpnet_nobias.h5` model for this. Here we will provide tools to derive sequence contribution scores for either or both the heads. 
 
 
 ### Usage
