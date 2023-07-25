@@ -2,7 +2,7 @@ Lets get started with training a ChromBPNet model with a pre-trained bias model 
 
 ## Step 1
 
-We will first start by downloading a pre-trained bias model provided with this github repo [here](https://mitra.stanford.edu/kundaje/oak/akundaje/anusri/chrombpnet_data/input_files/bias_models/). 
+We will first start by downloading a pre-trained bias model provided with this github repo [here](https://mitra.stanford.edu/kundaje/oak/anusri/chrombpnet_data/input_files/bias_models/). 
 
 ```
 mkdir ~/chrombpnet_tutorial/bias_model
