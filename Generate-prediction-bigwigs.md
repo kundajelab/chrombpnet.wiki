@@ -43,7 +43,7 @@ The following files are created using the `output_prefix` as prefix for the outp
 
 > **Note:**
 > Note that prefix can include a directory path and prefix for the output file. Make sure that the directory in `output_prefix` exists. 
-> Make sure that regions in the input bed file can be expanded to `inputlen` (default to 2114) regions without overflowing out of the chromosomes. If this condition is not satisfied the program will return with a error.
+> Make sure that regions in the input bed file can be expanded to `inputlen` (default to 2114) regions without overflowing out of the chromosomes (after centering on the summit). If this condition is not satisfied the program will return with a error.
 
 - `output_prefix`_bias.bw: Predictions from `bias.h5` model in the input regions
 - `output_prefix`_chrombpnet.bw: Predictions from `chrombpnet.h5` model in the input regions
