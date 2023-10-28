@@ -1,5 +1,5 @@
 **This command is deprecated! please use the command directly from the `tfmodisco-lite` repo.**
-**For ChromBPNet releases before v0.1.3 the -n sequels has been hardcoded to 50000, and not functioning as expected**
+**For ChromBPNet releases <=v0.1.3 the -n sequels has been hardcoded to 50000, and not functioning as expected**
 
 
 To do motif discovery with [tfmodisco-lite](https://github.com/jmschrei/tfmodisco-lite/) and to generates reports with TOMTOM motif annotations we provide the following command.
