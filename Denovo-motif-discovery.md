@@ -1,4 +1,4 @@
-**This command is deprecated! please use the command directly from the `tfmodisco-lite` repo.**
+**The command chrombpnet modisco_motifs is deprecated! please use the command directly from the `tfmodisco-lite` repo.**
 **For ChromBPNet releases <=v0.1.3 the -n sequels has been hardcoded to 50000, and not functioning as expected**
 
 
