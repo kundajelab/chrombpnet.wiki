@@ -7,7 +7,7 @@ To do motif discovery with [tfmodisco-lite](https://github.com/jmschrei/tfmodisc
 ### Usage
 
 ```
-chrombpnet modisco_motifs [-h] -i H5PY -n MAX_SEQLETS -op OUTPUT_PREFIX [-l N_LEIDEN] [-w WINDOW] [-v]
+modisco motifs [-h] -i H5PY -n MAX_SEQLETS -op OUTPUT_PREFIX [-l N_LEIDEN] [-w WINDOW] [-v]
 
 ```
 
