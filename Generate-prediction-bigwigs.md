@@ -43,10 +43,13 @@ The following files are created using the `output_prefix` as prefix for the outp
 
 > **Note:**
 > Note that prefix can include a directory path and prefix for the output file. Make sure that the directory in `output_prefix` exists. 
-> Make sure that regions in the input bed file can be expanded to `inputlen` (default to 2114) regions without overflowing out of the chromosomes (after centering on the summit). If this condition is not satisfied the program will return with a error. I will handle this in the future versions of the software.
+> Make sure that regions in the input bed file can be expanded to `inputlen` (default to 2114) regions without overflowing out of the chromosomes (after centering on the summit). If this condition is not satisfied the program will return with a error for versions  <= v0.1.3. For latest version this is handled and the output files includes a bed file containing the filtered regions.
 
 - `output_prefix`_bias.bw: Predictions from `bias.h5` model in the input regions
+- `output_prefix`_bias_preds.bed: Bed file containing filtered  regions for which predictions were generated using `bias.h5`
 - `output_prefix`_chrombpnet.bw: Predictions from `chrombpnet.h5` model in the input regions
+- `output_prefix`_chrombpnet_preds.bed: Bed file containing filtered regions for which predictions were generated using `chrombpnet.h5 `
 - `output_prefix`_chrombpnet_nobias.bw: Predictions from `chrombpnet_nobias.h5` model in the input regions
+- `output_prefix`_chrombpnet_nobias_preds.bed: Bed file containing filtered regions for which predictions were generated using `chrombpnet_nobias.h5`
 
 If bigwig is provided, individual predictions at each of the input regions is output to a `.h5` along with metrics comparing with ground truth - pearsonr on count and jsd on profile head. 
