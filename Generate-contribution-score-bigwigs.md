@@ -38,7 +38,7 @@ optional arguments:
 
 >**Note:** 
 >Note that prefix can include a directory path and prefix for the output file. Make sure that the directory in output_prefix exists.
->Make sure that regions in the input bed file can be expanded to inputlen (default to 2114) regions without overflowing out of the chromosomes. If this condition is not satisfied the program will return with a error.
+>Make sure that regions in the input bed file can be expanded to inputlen (default to 2114) regions without overflowing out of the chromosomes. If this condition is not satisfied the program will return with a error or provided unexpected output. From version 0.1.6 onwards this case is handled by the code. 
 
 >**Note:**
 >If you are doing large scale runs, keep in mind that the disk usage of `output_prefix`.profile_scores.h5 and `output_prefix`.counts_scores.h5 can be lot around 3Gb each. One way to compress this is to store only `shap` field in the .h5 files and delete the `projected_shap` and `raw` key fields. This structure is however needed for TFModisco runs, so you can reconstruct them temporarily as follows - the `raw` field is simply the one-hot encoding of the regions in `output_prefix`.interpreted_regions.bed` and the `projected_shap` is equivalent to `shap` multiplied by the `raw` value. For more information refer to this link - https://github.com/kundajelab/chrombpnet/blob/a101087d90f193e1cc6dba1bad1b5fc9761aa129/chrombpnet/evaluation/interpret/interpret.py#L43.    
