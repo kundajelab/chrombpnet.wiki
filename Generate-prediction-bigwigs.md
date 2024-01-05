@@ -47,9 +47,9 @@ The following files are created using the `output_prefix` as prefix for the outp
 
 - `output_prefix`_bias.bw: Predictions from `bias.h5` model in the input regions
 - `output_prefix`_bias_preds.bed: Bed file containing filtered  regions for which predictions were generated using `bias.h5`
-- `output_prefix`_chrombpnet.bw: Predictions from `chrombpnet.h5` model in the input regions
+- `output_prefix`_chrombpnet.bw: Predictions from `chrombpnet.h5` model in the input regions. (Bias uncorrected bigwig - predictions comparable to observed)
 - `output_prefix`_chrombpnet_preds.bed: Bed file containing filtered regions for which predictions were generated using `chrombpnet.h5 `
-- `output_prefix`_chrombpnet_nobias.bw: Predictions from `chrombpnet_nobias.h5` model in the input regions
+- `output_prefix`_chrombpnet_nobias.bw: Predictions from `chrombpnet_nobias.h5` model in the input regions (Bias corrected bigwig - predictions reflects TF footprints)
 - `output_prefix`_chrombpnet_nobias_preds.bed: Bed file containing filtered regions for which predictions were generated using `chrombpnet_nobias.h5`
 
 If bigwig is provided, individual predictions at each of the input regions is output to a `.h5` along with metrics comparing with ground truth - pearsonr on count and jsd on profile head. 
