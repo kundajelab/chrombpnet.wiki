@@ -17,7 +17,7 @@ Pick a pre-trained bias model that is similar in experimental setting to the cur
 
 ### (2) What is the intuition in choosing the hyperparameter for `bias_threshold_factor`? How to retrain the bias model based on this ? 
 
-Non peak regions used in bias model training are filtered based on The  `bias_threshold_factor` which is used as follows. The regions with total counts greater than 0.1_quantile(total counts in peaks)*bias_threshold_factor are filtered out. 
+Non peak regions used in bias model training are filtered based on The  `bias_threshold_factor` which is used as follows. The regions with total counts greater than 0.01_quantile(total counts in peaks)*bias_threshold_factor are filtered out. 
 
 - If `bias_threshold_factor` is set to very low value you might filter out a lot of non-peak regions and the resulting training set might have GC distribution that is different from that in peak regions. This will result in bias model transfer because the model will learn a AT rich bias.
 
