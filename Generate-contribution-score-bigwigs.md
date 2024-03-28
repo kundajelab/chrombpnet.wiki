@@ -50,6 +50,6 @@ The following two files are created using the `output_prefix` as prefix for the 
     - `shap` key consists of hypothetical contribution scores obtained from doing deepshap. These values will be used in the MODISCO pipeline (for de-novo motif discovery) next.
     - `projected_shap` key consists of values obtained by multiplying `shap` values with `raw` values. These values will be used in building browser tracks.
 - `output_prefix`.profile_scores.bw: Contribution scores stored in bigwig format. Can be visualized with dynseq track in Washu Genomics browser. 
-- `output_prefix`.count_scores.h5: A h5 file containing a dictionary with contribution scores for the count head of the chrombpnet model. Has similar structure as the `output_prefix`.profile_scores.h5. This `.h5` file can be input to `chrombpnet modisco_motifs` command for running TF-Modisco
-- `output_prefix`.count_scores.bw: Contribution scores stored in bigwig format. Can be visualized with dynseq track in Washu Genomics browser. 
+- `output_prefix`.counts_scores.h5: A h5 file containing a dictionary with contribution scores for the count head of the chrombpnet model. Has similar structure as the `output_prefix`.profile_scores.h5. This `.h5` file can be input to `chrombpnet modisco_motifs` command for running TF-Modisco
+- `output_prefix`.counts_scores.bw: Contribution scores stored in bigwig format. Can be visualized with dynseq track in Washu Genomics browser. 
 - `output_prefix`.interpreted_regions.bed: A bed file with regions used for interpretations. The script filters regions whose resulting sequences dont have the same length as `input_len` inferred from the model.  This bed file might have regions fewer than `regions` provided as input. 
