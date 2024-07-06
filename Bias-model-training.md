@@ -99,7 +99,7 @@ optional arguments:
                         batch size to use for model training
 ```
 
-- Only one of `-ibam`, `-ifrag` and `itag` can be used as arguments. Example files for supported types are provided here for reference - [bam](https://mitra.stanford.edu/kundaje/oak/akundaje/anusri/chrombpnet_data/input_files/ENCSR868FGK_merged.bam), [fragment](https://mitra.stanford.edu/kundaje/oak/akundaje/anusri/chrombpnet_data/input_files/example.fragments.tsv), [tagalign](https://mitra.stanford.edu/kundaje/oak/akundaje/anusri/chrombpnet_data/input_files/example.tagAlign) 
+- Only one of `-ibam`, `-ifrag` and `itag` can be used as arguments. Example files for supported types are provided here for reference - [bam](https://storage.googleapis.com/chrombpnet_data/input_files/ENCSR868FGK_merged.bam), [fragment](https://storage.googleapis.com/chrombpnet_data/input_files/example.fragments.tsv), [tagalign](https://storage.googleapis.com/chrombpnet_data/input_files/example.tagAlign) 
 - The recommended starting value to use for the `-b` argument or the `bias threshold factor is 0.5 for "ATAC" assay type and 0.8 for "DNASE" assay type. 
 
 
