@@ -2,7 +2,7 @@ Lets get started with training a ChromBPNet model with a pre-trained bias model 
 
 ## Step 1
 
-We will first start by downloading a pre-trained bias model provided with this github repo [here](https://mitra.stanford.edu/kundaje/oak/anusri/chrombpnet_data/input_files/bias_models/). 
+We will first start by downloading a pre-trained bias model provided with this github repo [here](https://zenodo.org/records/7443683/files/bias_models.zip?download=1). 
 
 ```
 mkdir ~/chrombpnet_tutorial/bias_model
@@ -114,7 +114,7 @@ optional arguments:
 ```
 
 
-- Only one of `-ibam`, `-ifrag` and `itag` can be used as arguments. Example files for supported types are provided here for reference - [bam](https://mitra.stanford.edu/kundaje/oak/akundaje/anusri/chrombpnet_data/input_files/ENCSR868FGK_merged.bam), [fragment](https://mitra.stanford.edu/kundaje/oak/akundaje/anusri/chrombpnet_data/input_files/example.fragments.tsv), [tagalign](https://mitra.stanford.edu/kundaje/oak/akundaje/anusri/chrombpnet_data/input_files/example.tagAlign) 
+- Only one of `-ibam`, `-ifrag` and `itag` can be used as arguments. Example files for supported types are provided here for reference - [bam](https://storage.googleapis.com/chrombpnet_data/input_files/ENCSR868FGK_merged.bam), [fragment](https://storage.googleapis.com/chrombpnet_data/input_files/example.fragments.tsv), [tagalign](https://storage.googleapis.com/chrombpnet_data/input_files/example.tagAlign) 
 
 #### Output Format
 
