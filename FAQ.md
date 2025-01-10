@@ -4,7 +4,7 @@ If you are having trouble loading `chrombpnet.h5` model and you are seeing the f
 
 if you have `saved_model.pb` within a `chrombpnet/` directory I would recommend you load the model as follows `load_model('chrombpnet/')`. This model format should be portable across most tensorflow versions. 
 
-If the error persists, you run the following script here on the files `chrombpnet_no_bias.h5` and `bias_model_scaled.h5`. This script will recompile the `chrombpnet.h5` model for that tensorflow version you are using!
+If the error persists, run the following script [here](https://github.com/kundajelab/chrombpnet/tree/master/chrombpnet/helpers/postprocessing) on the files `chrombpnet_nobias.h5` and `bias_model_scaled.h5`. This script will recompile the `chrombpnet.h5` model for that tensorflow version you are using!
 
 ### How can I make prediction and contribution score bigwigs if I have a bed3 format? How can I convert it to NarrowPeak format to make it compatible with the code?
 
