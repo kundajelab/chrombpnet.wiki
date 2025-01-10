@@ -1,3 +1,11 @@
+### I am having trouble loading chrombpnet.h5 file, what should I do?
+
+If you are having trouble loading `chrombpnet.h5` model and you are seeing the following error `ValueError: bad marshal data (unknown type code)` its likely because the tensorflow version you are using is different from the tensorflow version used to train the model.
+
+if you have `saved_model.pb` within a `chrombpnet/` directory I would recommend you load the model as follows `load_model('chrombpnet/')`. This model format should be portable across most tensorflow versions. 
+
+If the error persists, you run the following script here on the files `chrombpnet_no_bias.h5` and `bias_model_scaled.h5`. This script will recompile the `chrombpnet.h5` model for that tensorflow version you are using!
+
 ### How can I make prediction and contribution score bigwigs if I have a bed3 format? How can I convert it to NarrowPeak format to make it compatible with the code?
 
 (1) Merge the input bed file (2) Make overlapping windows for the merged bed file using bedtools makewindows. (window size 1000bp and overlapping by at least 250bp so step size is 750 bp) (3) Create summits centered at the windows to make predictions. So 10th col will be (end-start)/2 and the remaining cols will be `.`
