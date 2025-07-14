@@ -1,5 +1,3 @@
-Upcoming!
-
 Here are two options you can use:
 
 Option 1:
