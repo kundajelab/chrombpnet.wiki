@@ -1,5 +1,9 @@
 Loading ChromBPNet models trained in this repo with tangermeme - https://github.com/jmschrei/tangermeme
 
+
+> [!Warning]
+> We advise not to use [bpnet-lite](https://github.com/jmschrei/bpnet-lite) to train ChromBPNet models. Several users have reported that the performance of ChromBPNet models trained using bpnet-lite significantly underperforms those trained using this official ChromBPNet repo.
+
 You can use [bpnet-lite](https://github.com/jmschrei/bpnet-lite) to load models trained from this repository. Once the models are loaded into PyTorch, you can then proceed to use Tangermeme functions with the loaded models.
 
 Loading chrombpnet_nobias.h5 model with bpnet-lite repo - 
